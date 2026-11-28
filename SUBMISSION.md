@@ -6,7 +6,7 @@ AFTERSHOCK implements Sub-theme 03, The Kill Switch. The submission surface is t
 
 | Pack requirement | Implementation or artifact | Submission status |
 | --- | --- | --- |
-| Public HTTPS MCP reachable from any network | `render.yaml` defines a single always-on web service, `/healthz` and the MCP entry point. It uses provider-managed HTTPS. | The GitHub repository is public. Deployment and off-network verification still need an authorized team hosting project. |
+| Public HTTPS MCP reachable from any network | `render.yaml` defines a single Render Free web service, `/healthz` and the MCP entry point. It uses provider-managed HTTPS. | The GitHub repository is public. Check the deployed endpoint from a separate network and account for free-tier wake-up time. |
 | Open Streamable HTTP tools | `/mcp` uses the MCP Python SDK with no login, key or token. All tool calls operate on synthetic state in a workspace created by `reset_demo_data`. | Loopback run passed all 11 advertised tools in 17 calls. |
 | Explain every action and actor | `list_agents`, `get_action_log`, `get_alerts`, and `get_system_health` expose agents, read and write history, policy signals and system state. | Verified in the local protocol run. |
 | Quarantine one agent, preserve healthy work, undo selected changes, release agent | `quarantine_agent`, `run_agent_action`, `preview_rollback`, `rollback_agent`, and `release_agent` use the real effect ledger. Reactivation advances the epoch and retains the receipt and release review record. | The retained reservation kept its original action ID and version. The released agent completed a new write. |
@@ -31,7 +31,7 @@ Recorded local evidence includes the [42-test regression run](evidence/seed-subm
 
 ## Deployment
 
-Connect the actual project repository to a hosting account and apply the Render Blueprint. It uses an always-on plan. Review the billable service before provisioning. Keep the judging service running on one instance and avoid redeploys during the judging window. Each demo ID selects a fresh synthetic dataset. Demo state is local to that process and is intended to last for the event session. The endpoint asks for no credentials. Browser-origin validation applies at transport level.
+Connect the project repository to Render and apply the Free Blueprint. Keep the judging service on one instance and avoid redeploys during the judging window. Render Free sleeps after 15 minutes without inbound traffic and can take about a minute to wake. A new process also starts with a fresh demo store. Warm the endpoint immediately before judging, confirm readiness from a separate network, and create a fresh workspace for the judging session. The Team Pack’s prompt-response expectation cannot be assured for a cold endpoint on this tier. The endpoint asks for no credentials. Browser-origin validation applies at transport level. [Render Free limitations](https://render.com/docs/free)
 
 Expose `/mcp` over the provider’s public HTTPS domain and use `/healthz` as the health probe. For a different host, start `python -m aftershock.mcp_server --host 0.0.0.0` with `PORT` and `AFTERSHOCK_PUBLIC_HOST` set by the service environment. Use one process for the submission configuration. A reset creates a new, isolated workspace. Each process supports up to 64 active workspaces, each with a two-hour idle expiry and a bounded mutation budget. Demo IDs identify synthetic workspaces and carry no private credentials or real data.
 

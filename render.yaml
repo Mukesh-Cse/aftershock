@@ -2,7 +2,7 @@ services:
   - type: web
     name: aftershock-kill-switch
     runtime: python
-    plan: starter
+    plan: free
     numInstances: 1
     buildCommand: python -m pip install -r requirements-mcp.txt
     startCommand: python -m aftershock.mcp_server --host 0.0.0.0
