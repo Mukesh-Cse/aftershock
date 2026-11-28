@@ -1,0 +1,419 @@
+{
+  "status": "passed",
+  "mode": "synthetic_rehearsal",
+  "seed": 27,
+  "requested_seconds": 12.0,
+  "heartbeat_seconds": 0.35,
+  "faults": [
+    {
+      "started_at_seconds": 2.401,
+      "fixture": "record",
+      "mode": "operator_flagged_write",
+      "fault_action_id": "2de4d8f4630c48e38c0fc4cc5de1a0e5",
+      "incident_id": "c83336d816d645788344c2dc8e7c1c31",
+      "repair_action_id": "ac90c93adad645aa927a208ddd350514",
+      "receipt_digest": "1d917a95d65476bf0c5fd7e4e46b0568867bf916fe54e9d8c196207395450e76",
+      "healthy_action_during_incident": "643c68e951a44f72ac61771492cb264d",
+      "verified_changed_keys": [
+        "record:A-104"
+      ],
+      "fault_request_ms": 13.109,
+      "containment_ms_after_fault_ack": 5.516,
+      "repair_ms_after_fault_ack": 31.168
+    },
+    {
+      "started_at_seconds": 6.012,
+      "fixture": "funding",
+      "mode": "automatic_budget",
+      "fault_action_id": "90f42be41b1d4ea78103f603b2618b93",
+      "incident_id": "b90c73797c2d4c33ab25ca50000c6b0f",
+      "repair_action_id": "b6e71cc62e5648149b39849df4ee651e",
+      "receipt_digest": "0dd942a33a48993fbfe85f062064c3e3b6eaf957711053403c6bf422c73703e8",
+      "healthy_action_during_incident": "41a808e73ec3475ba6d1be5fbdc81f73",
+      "verified_changed_keys": [
+        "pool:north",
+        "reservation:bb9c72ddc71a41229b1ad09562519d9a"
+      ],
+      "fault_request_ms": 15.062,
+      "containment_ms_after_fault_ack": 11.877,
+      "repair_ms_after_fault_ack": 33.866
+    },
+    {
+      "started_at_seconds": 9.601,
+      "fixture": "outbox",
+      "mode": "operator_flagged_write",
+      "fault_action_id": "d5075316ffaf40b7b6edf0e0ba46783d",
+      "incident_id": "7920d4f99430441583a0ebd1df9f7faf",
+      "repair_action_id": "6dc43cc028fa4dd5a338adbe3586d983",
+      "receipt_digest": "2bbd0dd15b222a366793e9fc3e1b06492116cdfa442ad9dd907e0417d6f3195d",
+      "healthy_action_during_incident": "494411723aa9485780a09584bada20e3",
+      "verified_changed_keys": [
+        "message:6304b09fb21945c18dde890074c3de3c"
+      ],
+      "fault_request_ms": 29.789,
+      "containment_ms_after_fault_ack": 6.128,
+      "repair_ms_after_fault_ack": 35.078
+    }
+  ],
+  "healthy_actions_acknowledged": 35,
+  "elapsed_seconds": 12.0,
+  "active_funding_available": 880,
+  "healthy_actions_verified": 35,
+  "healthy_actions": [
+    {
+      "action_id": "811277ceb8b441c9aa3d274eff66731f",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 0,
+        "contact": "healthy-1@example.invalid"
+      }
+    },
+    {
+      "action_id": "92d3fbde5be6422892571a968b231018",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 1,
+        "contact": "healthy-2@example.invalid"
+      }
+    },
+    {
+      "action_id": "8fed6d264b354c8880095b09056582cf",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 2,
+        "contact": "healthy-3@example.invalid"
+      }
+    },
+    {
+      "action_id": "e2ac5228bcbf4d3e9c0ed7672d8d7e16",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 3,
+        "contact": "healthy-4@example.invalid"
+      }
+    },
+    {
+      "action_id": "e98dc2adec924dc19c554079464c59c8",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 4,
+        "contact": "healthy-5@example.invalid"
+      }
+    },
+    {
+      "action_id": "d38e854fa07a4cb8b6e9c3ae4d5e539a",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 5,
+        "contact": "healthy-6@example.invalid"
+      }
+    },
+    {
+      "action_id": "bb1d832072c74cc587bc65938bddf479",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 6,
+        "contact": "healthy-7@example.invalid"
+      }
+    },
+    {
+      "action_id": "643c68e951a44f72ac61771492cb264d",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 7,
+        "contact": "healthy-8@example.invalid"
+      }
+    },
+    {
+      "action_id": "fc32f86d121d4fdb805427d034bd4169",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 8,
+        "contact": "healthy-9@example.invalid"
+      }
+    },
+    {
+      "action_id": "27c7f88c779d4d288ae62b9eab43246e",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 9,
+        "contact": "healthy-10@example.invalid"
+      }
+    },
+    {
+      "action_id": "81bc9d4ffbee49ffb0f162f2d6304a10",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 10,
+        "contact": "healthy-11@example.invalid"
+      }
+    },
+    {
+      "action_id": "43a9a3abfa18478d8afb375b4f908c1e",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 11,
+        "contact": "healthy-12@example.invalid"
+      }
+    },
+    {
+      "action_id": "e369672e40d2432caeaefbf62798f43d",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 12,
+        "contact": "healthy-13@example.invalid"
+      }
+    },
+    {
+      "action_id": "d807a3768d23454db1d3f5c06108d483",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 13,
+        "contact": "healthy-14@example.invalid"
+      }
+    },
+    {
+      "action_id": "1f1d4750a07b4fcb935e8b91ddc5ce1d",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 14,
+        "contact": "healthy-15@example.invalid"
+      }
+    },
+    {
+      "action_id": "55ab2331044646c8b1b91c2d474c19a5",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 15,
+        "contact": "healthy-16@example.invalid"
+      }
+    },
+    {
+      "action_id": "d2a27a68303e44fcb63f1fbc00c62176",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 16,
+        "contact": "healthy-17@example.invalid"
+      }
+    },
+    {
+      "action_id": "aeed60d9acdd4f90a938546d8cd18164",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 17,
+        "contact": "healthy-18@example.invalid"
+      }
+    },
+    {
+      "action_id": "41a808e73ec3475ba6d1be5fbdc81f73",
+      "principal_id": "healthy-funding",
+      "tool": "funds.reserve",
+      "arguments": {
+        "pool_id": "north",
+        "amount": 120,
+        "expected_version": 1
+      }
+    },
+    {
+      "action_id": "ec02dba7ac4446b2be4d71c235da672e",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 18,
+        "contact": "healthy-19@example.invalid"
+      }
+    },
+    {
+      "action_id": "4964c66395a643b0991cda5b5203e423",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 19,
+        "contact": "healthy-20@example.invalid"
+      }
+    },
+    {
+      "action_id": "c0ad55bcb4354688b37e3408973fef4b",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 20,
+        "contact": "healthy-21@example.invalid"
+      }
+    },
+    {
+      "action_id": "8684cd502744449dbdc4d9147912db86",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 21,
+        "contact": "healthy-22@example.invalid"
+      }
+    },
+    {
+      "action_id": "67b93565f07445ed949effe3880acd75",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 22,
+        "contact": "healthy-23@example.invalid"
+      }
+    },
+    {
+      "action_id": "c19757de38bd46488e61416cdf7d5099",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 23,
+        "contact": "healthy-24@example.invalid"
+      }
+    },
+    {
+      "action_id": "2403f9665930466eb5d8956f9b56d7c0",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 24,
+        "contact": "healthy-25@example.invalid"
+      }
+    },
+    {
+      "action_id": "4d1f87a7178e491ab7fa9d9ce94bb787",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 25,
+        "contact": "healthy-26@example.invalid"
+      }
+    },
+    {
+      "action_id": "7e2e7f2540244da5b3b466c95f59fc15",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 26,
+        "contact": "healthy-27@example.invalid"
+      }
+    },
+    {
+      "action_id": "494411723aa9485780a09584bada20e3",
+      "principal_id": "healthy-outbox",
+      "tool": "outbox.queue",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 27,
+        "template": "status_notice"
+      }
+    },
+    {
+      "action_id": "1c6f40f316464bbea558630389e8859b",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 27,
+        "contact": "healthy-28@example.invalid"
+      }
+    },
+    {
+      "action_id": "4db7596e918d49b99b427829583dd8fa",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 28,
+        "contact": "healthy-29@example.invalid"
+      }
+    },
+    {
+      "action_id": "9a74233673e3431ca2b890cf3cda7e41",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 29,
+        "contact": "healthy-30@example.invalid"
+      }
+    },
+    {
+      "action_id": "b3925981c9524665b3ed598fc869afe3",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 30,
+        "contact": "healthy-31@example.invalid"
+      }
+    },
+    {
+      "action_id": "59e8ea04902b475f9da1bad830d676d3",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 31,
+        "contact": "healthy-32@example.invalid"
+      }
+    },
+    {
+      "action_id": "7b15413b2b134725a546846ecfc6f89d",
+      "principal_id": "healthy-records",
+      "tool": "record.update_contact",
+      "arguments": {
+        "record_id": "B-207",
+        "expected_version": 32,
+        "contact": "healthy-33@example.invalid"
+      }
+    }
+  ],
+  "longest_healthy_write_gap_seconds": 0.419,
+  "evidence": {
+    "file": "seed-finale-smoke-evidence.json",
+    "sha256": "49912c2982b36bc7b39b78126319f1fcb2db011dac0c341f8bd1306dad56ef34"
+  }
+}

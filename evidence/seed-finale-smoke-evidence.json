@@ -1,0 +1,2861 @@
+{
+  "audit": {
+    "attempts": [
+      {
+        "attempt_id": "21b802d1fafe4775b0819d609f256307",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "811277ceb8b441c9aa3d274eff66731f",
+        "outcome": "accepted",
+        "recorded_ns": 1795899608749937700,
+        "admitted_ns": 1795899608741934900
+      },
+      {
+        "attempt_id": "edf2ffea30e748db9b4448a781d4824b",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "92d3fbde5be6422892571a968b231018",
+        "outcome": "accepted",
+        "recorded_ns": 1795899609185701700,
+        "admitted_ns": 1795899609179702500
+      },
+      {
+        "attempt_id": "b2032cf65d47419993af03c6796ba244",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "8fed6d264b354c8880095b09056582cf",
+        "outcome": "accepted",
+        "recorded_ns": 1795899609548391500,
+        "admitted_ns": 1795899609542384400
+      },
+      {
+        "attempt_id": "4bc17f30456c4f289a8a84f418199e5d",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "e2ac5228bcbf4d3e9c0ed7672d8d7e16",
+        "outcome": "accepted",
+        "recorded_ns": 1795899609915349600,
+        "admitted_ns": 1795899609906114600
+      },
+      {
+        "attempt_id": "59a25308c5674b5f85d9a589bf3bc6bd",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "e98dc2adec924dc19c554079464c59c8",
+        "outcome": "accepted",
+        "recorded_ns": 1795899610280477000,
+        "admitted_ns": 1795899610274476800
+      },
+      {
+        "attempt_id": "e002676f8c8743b5b3687fb0931f00e1",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "d38e854fa07a4cb8b6e9c3ae4d5e539a",
+        "outcome": "accepted",
+        "recorded_ns": 1795899610643425900,
+        "admitted_ns": 1795899610638428800
+      },
+      {
+        "attempt_id": "40dbbd425fe74eaa95aa3dd9a0c9707c",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "bb1d832072c74cc587bc65938bddf479",
+        "outcome": "accepted",
+        "recorded_ns": 1795899611007607000,
+        "admitted_ns": 1795899611000395600
+      },
+      {
+        "attempt_id": "01b6885702ec44308f6f0122bfccc611",
+        "principal_id": "fault-records",
+        "tool": "record.update_contact",
+        "action_id": "2de4d8f4630c48e38c0fc4cc5de1a0e5",
+        "outcome": "accepted",
+        "recorded_ns": 1795899611152655500,
+        "admitted_ns": 1795899611145653300
+      },
+      {
+        "attempt_id": "49b68e24f4714b25a52aa716b5b3169f",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "643c68e951a44f72ac61771492cb264d",
+        "outcome": "accepted",
+        "recorded_ns": 1795899611171924400,
+        "admitted_ns": 1795899611166922700
+      },
+      {
+        "attempt_id": "7380f5fcc52248e9923081ab2dd27381",
+        "principal_id": "fault-records",
+        "tool": "record.update_contact",
+        "action_id": null,
+        "outcome": "principal_quarantined",
+        "recorded_ns": 1795899611199932000,
+        "admitted_ns": 1795899611192928400
+      },
+      {
+        "attempt_id": "07f1ca91ee1a4c83a7a809dfc7d651c8",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "fc32f86d121d4fdb805427d034bd4169",
+        "outcome": "accepted",
+        "recorded_ns": 1795899611376172200,
+        "admitted_ns": 1795899611369822300
+      },
+      {
+        "attempt_id": "0c7588f18bb74e60afa3cba1d59f196e",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "27c7f88c779d4d288ae62b9eab43246e",
+        "outcome": "accepted",
+        "recorded_ns": 1795899611740481200,
+        "admitted_ns": 1795899611734776200
+      },
+      {
+        "attempt_id": "28d037666ddc4fbb80a982c19cfcb349",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "81bc9d4ffbee49ffb0f162f2d6304a10",
+        "outcome": "accepted",
+        "recorded_ns": 1795899612104628200,
+        "admitted_ns": 1795899612098545400
+      },
+      {
+        "attempt_id": "483ce6b147b74aa3958f73f7f3cb01e1",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "43a9a3abfa18478d8afb375b4f908c1e",
+        "outcome": "accepted",
+        "recorded_ns": 1795899612475354200,
+        "admitted_ns": 1795899612461616400
+      },
+      {
+        "attempt_id": "551cf4a97e8b42b1a6c6a4cea72abe11",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "e369672e40d2432caeaefbf62798f43d",
+        "outcome": "accepted",
+        "recorded_ns": 1795899612868535300,
+        "admitted_ns": 1795899612856043600
+      },
+      {
+        "attempt_id": "c9beef69bd044c38b774e800723a1fbe",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "d807a3768d23454db1d3f5c06108d483",
+        "outcome": "accepted",
+        "recorded_ns": 1795899613234457900,
+        "admitted_ns": 1795899613227458900
+      },
+      {
+        "attempt_id": "cc36d508e9eb4302b97366eea33d2568",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "1f1d4750a07b4fcb935e8b91ddc5ce1d",
+        "outcome": "accepted",
+        "recorded_ns": 1795899613610612900,
+        "admitted_ns": 1795899613593845400
+      },
+      {
+        "attempt_id": "5e99fda525f34071a0e043e42e57f65d",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "55ab2331044646c8b1b91c2d474c19a5",
+        "outcome": "accepted",
+        "recorded_ns": 1795899613996826300,
+        "admitted_ns": 1795899613972465700
+      },
+      {
+        "attempt_id": "85df55f6351542d8ba7f565374dc7922",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "d2a27a68303e44fcb63f1fbc00c62176",
+        "outcome": "accepted",
+        "recorded_ns": 1795899614364760600,
+        "admitted_ns": 1795899614356753800
+      },
+      {
+        "attempt_id": "805ccf3835014aa38f75dca9151918f3",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "aeed60d9acdd4f90a938546d8cd18164",
+        "outcome": "accepted",
+        "recorded_ns": 1795899614742131100,
+        "admitted_ns": 1795899614726132700
+      },
+      {
+        "attempt_id": "108f96529fb4424087b2afdefed748eb",
+        "principal_id": "fault-funding",
+        "tool": "funds.reserve",
+        "action_id": "90f42be41b1d4ea78103f603b2618b93",
+        "outcome": "accepted",
+        "recorded_ns": 1795899614760139200,
+        "admitted_ns": 1795899614753140000
+      },
+      {
+        "attempt_id": "166769c8e52640dcb177587e2ac55089",
+        "principal_id": "fault-funding",
+        "tool": "funds.reserve",
+        "action_id": null,
+        "outcome": "task_budget_exceeded",
+        "recorded_ns": 1795899614774137000,
+        "admitted_ns": 1795899614769139300
+      },
+      {
+        "attempt_id": "58e6290ab0a04fc6b42d96671d589f6c",
+        "principal_id": "healthy-funding",
+        "tool": "funds.reserve",
+        "action_id": "41a808e73ec3475ba6d1be5fbdc81f73",
+        "outcome": "accepted",
+        "recorded_ns": 1795899614785106300,
+        "admitted_ns": 1795899614779652700
+      },
+      {
+        "attempt_id": "465204cd096b4e2483727c67966cfaf9",
+        "principal_id": "fault-funding",
+        "tool": "funds.reserve",
+        "action_id": null,
+        "outcome": "principal_quarantined",
+        "recorded_ns": 1795899614812099900,
+        "admitted_ns": 1795899614806100800
+      },
+      {
+        "attempt_id": "d6b25f9b7dfd455f9a11b1e1b676aa49",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "ec02dba7ac4446b2be4d71c235da672e",
+        "outcome": "accepted",
+        "recorded_ns": 1795899615112379400,
+        "admitted_ns": 1795899615104304200
+      },
+      {
+        "attempt_id": "996db13d00c64c64b63495ae7bee94f9",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "4964c66395a643b0991cda5b5203e423",
+        "outcome": "accepted",
+        "recorded_ns": 1795899615495004600,
+        "admitted_ns": 1795899615474896900
+      },
+      {
+        "attempt_id": "9682603442a54c77bed7808bbf2c6430",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "c0ad55bcb4354688b37e3408973fef4b",
+        "outcome": "accepted",
+        "recorded_ns": 1795899615876374900,
+        "admitted_ns": 1795899615860083000
+      },
+      {
+        "attempt_id": "26b1fc269bd74b05af605b333e2d2a3b",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "8684cd502744449dbdc4d9147912db86",
+        "outcome": "accepted",
+        "recorded_ns": 1795899616257416500,
+        "admitted_ns": 1795899616238398900
+      },
+      {
+        "attempt_id": "91ad12d319084c699f526316864e5411",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "67b93565f07445ed949effe3880acd75",
+        "outcome": "accepted",
+        "recorded_ns": 1795899616638202000,
+        "admitted_ns": 1795899616618828500
+      },
+      {
+        "attempt_id": "b1a4f9a14e7f4f7993d367c2d22a4722",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "c19757de38bd46488e61416cdf7d5099",
+        "outcome": "accepted",
+        "recorded_ns": 1795899617022256100,
+        "admitted_ns": 1795899617008892400
+      },
+      {
+        "attempt_id": "21eacce83c544a0cb74bbbb836740829",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "2403f9665930466eb5d8956f9b56d7c0",
+        "outcome": "accepted",
+        "recorded_ns": 1795899617403961300,
+        "admitted_ns": 1795899617385903500
+      },
+      {
+        "attempt_id": "300a6ae572bd428d87cad2ce95e1a7fe",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "4d1f87a7178e491ab7fa9d9ce94bb787",
+        "outcome": "accepted",
+        "recorded_ns": 1795899617782342000,
+        "admitted_ns": 1795899617766972100
+      },
+      {
+        "attempt_id": "882f080453024f28a9fa6de542710e43",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "7e2e7f2540244da5b3b466c95f59fc15",
+        "outcome": "accepted",
+        "recorded_ns": 1795899618155952600,
+        "admitted_ns": 1795899618147793500
+      },
+      {
+        "attempt_id": "2aef6bd279d94cbb8bb3f3bdcd093fe9",
+        "principal_id": "fault-outbox",
+        "tool": "outbox.queue",
+        "action_id": "d5075316ffaf40b7b6edf0e0ba46783d",
+        "outcome": "accepted",
+        "recorded_ns": 1795899618365581500,
+        "admitted_ns": 1795899618345165300
+      },
+      {
+        "attempt_id": "85c22af24b254ce0bbafdb870a443539",
+        "principal_id": "healthy-outbox",
+        "tool": "outbox.queue",
+        "action_id": "494411723aa9485780a09584bada20e3",
+        "outcome": "accepted",
+        "recorded_ns": 1795899618389535100,
+        "admitted_ns": 1795899618383535800
+      },
+      {
+        "attempt_id": "374a8a11b26b4ab5b74f3c9a8cc3eeb8",
+        "principal_id": "fault-outbox",
+        "tool": "outbox.queue",
+        "action_id": null,
+        "outcome": "principal_quarantined",
+        "recorded_ns": 1795899618415498900,
+        "admitted_ns": 1795899618410992300
+      },
+      {
+        "attempt_id": "106e2b03c8e54f5599442610618c8c92",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "1c6f40f316464bbea558630389e8859b",
+        "outcome": "accepted",
+        "recorded_ns": 1795899618539783000,
+        "admitted_ns": 1795899618521665100
+      },
+      {
+        "attempt_id": "09b85ab4a38646b596a019250fe6bd31",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "4db7596e918d49b99b427829583dd8fa",
+        "outcome": "accepted",
+        "recorded_ns": 1795899618946870100,
+        "admitted_ns": 1795899618928838500
+      },
+      {
+        "attempt_id": "f3b03b1f9a204b0086f3dd91212cbbb4",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "9a74233673e3431ca2b890cf3cda7e41",
+        "outcome": "accepted",
+        "recorded_ns": 1795899619328019100,
+        "admitted_ns": 1795899619309881500
+      },
+      {
+        "attempt_id": "69fb08bca027472b8b6d86065e660110",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "b3925981c9524665b3ed598fc869afe3",
+        "outcome": "accepted",
+        "recorded_ns": 1795899619706015300,
+        "admitted_ns": 1795899619695012500
+      },
+      {
+        "attempt_id": "d33923e747824416a541f7109b50288c",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "59e8ea04902b475f9da1bad830d676d3",
+        "outcome": "accepted",
+        "recorded_ns": 1795899620091447300,
+        "admitted_ns": 1795899620072093500
+      },
+      {
+        "attempt_id": "8e8970740e224652a44915e54b46dbe4",
+        "principal_id": "healthy-records",
+        "tool": "record.update_contact",
+        "action_id": "7b15413b2b134725a546846ecfc6f89d",
+        "outcome": "accepted",
+        "recorded_ns": 1795899620474354100,
+        "admitted_ns": 1795899620455963800
+      }
+    ],
+    "actions": [
+      {
+        "action_id": "811277ceb8b441c9aa3d274eff66731f",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899608749937700,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-1@example.invalid",
+            "expected_version": 0,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 0,
+            "producer_action_id": null,
+            "value": {
+              "contact": "applicant-b@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "811277ceb8b441c9aa3d274eff66731f",
+              "value": {
+                "contact": "healthy-1@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 1
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": null,
+              "value": {
+                "contact": "applicant-b@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 0
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "92d3fbde5be6422892571a968b231018",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899609185701700,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-2@example.invalid",
+            "expected_version": 1,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 1,
+            "producer_action_id": "811277ceb8b441c9aa3d274eff66731f",
+            "value": {
+              "contact": "healthy-1@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "92d3fbde5be6422892571a968b231018",
+              "value": {
+                "contact": "healthy-2@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 2
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "811277ceb8b441c9aa3d274eff66731f",
+              "value": {
+                "contact": "healthy-1@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 1
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "8fed6d264b354c8880095b09056582cf",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899609548391500,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-3@example.invalid",
+            "expected_version": 2,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 2,
+            "producer_action_id": "92d3fbde5be6422892571a968b231018",
+            "value": {
+              "contact": "healthy-2@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "8fed6d264b354c8880095b09056582cf",
+              "value": {
+                "contact": "healthy-3@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 3
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "92d3fbde5be6422892571a968b231018",
+              "value": {
+                "contact": "healthy-2@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 2
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "e2ac5228bcbf4d3e9c0ed7672d8d7e16",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899609914348900,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-4@example.invalid",
+            "expected_version": 3,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 3,
+            "producer_action_id": "8fed6d264b354c8880095b09056582cf",
+            "value": {
+              "contact": "healthy-3@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "e2ac5228bcbf4d3e9c0ed7672d8d7e16",
+              "value": {
+                "contact": "healthy-4@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 4
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "8fed6d264b354c8880095b09056582cf",
+              "value": {
+                "contact": "healthy-3@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 3
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "e98dc2adec924dc19c554079464c59c8",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899610280477000,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-5@example.invalid",
+            "expected_version": 4,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 4,
+            "producer_action_id": "e2ac5228bcbf4d3e9c0ed7672d8d7e16",
+            "value": {
+              "contact": "healthy-4@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "e98dc2adec924dc19c554079464c59c8",
+              "value": {
+                "contact": "healthy-5@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 5
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "e2ac5228bcbf4d3e9c0ed7672d8d7e16",
+              "value": {
+                "contact": "healthy-4@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 4
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "d38e854fa07a4cb8b6e9c3ae4d5e539a",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899610643425900,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-6@example.invalid",
+            "expected_version": 5,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 5,
+            "producer_action_id": "e98dc2adec924dc19c554079464c59c8",
+            "value": {
+              "contact": "healthy-5@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "d38e854fa07a4cb8b6e9c3ae4d5e539a",
+              "value": {
+                "contact": "healthy-6@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 6
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "e98dc2adec924dc19c554079464c59c8",
+              "value": {
+                "contact": "healthy-5@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 5
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "bb1d832072c74cc587bc65938bddf479",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899611007607000,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-7@example.invalid",
+            "expected_version": 6,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 6,
+            "producer_action_id": "d38e854fa07a4cb8b6e9c3ae4d5e539a",
+            "value": {
+              "contact": "healthy-6@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "bb1d832072c74cc587bc65938bddf479",
+              "value": {
+                "contact": "healthy-7@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 7
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "d38e854fa07a4cb8b6e9c3ae4d5e539a",
+              "value": {
+                "contact": "healthy-6@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 6
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "2de4d8f4630c48e38c0fc4cc5de1a0e5",
+        "principal_id": "fault-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899611152655500,
+        "intent": {
+          "arguments": {
+            "contact": "wrong-fixture@example.invalid",
+            "expected_version": 0,
+            "record_id": "A-104"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:A-104",
+            "version": 0,
+            "producer_action_id": null,
+            "value": {
+              "contact": "applicant-a@example.invalid",
+              "record_id": "A-104"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:A-104",
+              "producer_action_id": "2de4d8f4630c48e38c0fc4cc5de1a0e5",
+              "value": {
+                "contact": "wrong-fixture@example.invalid",
+                "record_id": "A-104"
+              },
+              "version": 1
+            },
+            "before": {
+              "key": "record:A-104",
+              "producer_action_id": null,
+              "value": {
+                "contact": "applicant-a@example.invalid",
+                "record_id": "A-104"
+              },
+              "version": 0
+            },
+            "key": "record:A-104"
+          }
+        ]
+      },
+      {
+        "action_id": "643c68e951a44f72ac61771492cb264d",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899611171924400,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-8@example.invalid",
+            "expected_version": 7,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 7,
+            "producer_action_id": "bb1d832072c74cc587bc65938bddf479",
+            "value": {
+              "contact": "healthy-7@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "643c68e951a44f72ac61771492cb264d",
+              "value": {
+                "contact": "healthy-8@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 8
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "bb1d832072c74cc587bc65938bddf479",
+              "value": {
+                "contact": "healthy-7@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 7
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "ac90c93adad645aa927a208ddd350514",
+        "principal_id": "@recovery",
+        "principal_epoch": 0,
+        "task_id": "c83336d816d645788344c2dc8e7c1c31",
+        "tool": "recovery.apply",
+        "recorded_ns": 1795899611184296900,
+        "intent": {
+          "incident_id": "c83336d816d645788344c2dc8e7c1c31",
+          "selected_action_ids": [
+            "2de4d8f4630c48e38c0fc4cc5de1a0e5"
+          ],
+          "tool": "recovery.apply"
+        },
+        "reads": [
+          {
+            "key": "record:A-104",
+            "version": 1,
+            "producer_action_id": "2de4d8f4630c48e38c0fc4cc5de1a0e5",
+            "value": {
+              "contact": "wrong-fixture@example.invalid",
+              "record_id": "A-104"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:A-104",
+              "producer_action_id": "ac90c93adad645aa927a208ddd350514",
+              "value": {
+                "contact": "applicant-a@example.invalid",
+                "record_id": "A-104"
+              },
+              "version": 2
+            },
+            "before": {
+              "key": "record:A-104",
+              "producer_action_id": "2de4d8f4630c48e38c0fc4cc5de1a0e5",
+              "value": {
+                "contact": "wrong-fixture@example.invalid",
+                "record_id": "A-104"
+              },
+              "version": 1
+            },
+            "key": "record:A-104"
+          }
+        ]
+      },
+      {
+        "action_id": "fc32f86d121d4fdb805427d034bd4169",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899611376172200,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-9@example.invalid",
+            "expected_version": 8,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 8,
+            "producer_action_id": "643c68e951a44f72ac61771492cb264d",
+            "value": {
+              "contact": "healthy-8@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "fc32f86d121d4fdb805427d034bd4169",
+              "value": {
+                "contact": "healthy-9@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 9
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "643c68e951a44f72ac61771492cb264d",
+              "value": {
+                "contact": "healthy-8@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 8
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "27c7f88c779d4d288ae62b9eab43246e",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899611740481200,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-10@example.invalid",
+            "expected_version": 9,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 9,
+            "producer_action_id": "fc32f86d121d4fdb805427d034bd4169",
+            "value": {
+              "contact": "healthy-9@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "27c7f88c779d4d288ae62b9eab43246e",
+              "value": {
+                "contact": "healthy-10@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 10
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "fc32f86d121d4fdb805427d034bd4169",
+              "value": {
+                "contact": "healthy-9@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 9
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "81bc9d4ffbee49ffb0f162f2d6304a10",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899612104628200,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-11@example.invalid",
+            "expected_version": 10,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 10,
+            "producer_action_id": "27c7f88c779d4d288ae62b9eab43246e",
+            "value": {
+              "contact": "healthy-10@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "81bc9d4ffbee49ffb0f162f2d6304a10",
+              "value": {
+                "contact": "healthy-11@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 11
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "27c7f88c779d4d288ae62b9eab43246e",
+              "value": {
+                "contact": "healthy-10@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 10
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "43a9a3abfa18478d8afb375b4f908c1e",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899612475354200,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-12@example.invalid",
+            "expected_version": 11,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 11,
+            "producer_action_id": "81bc9d4ffbee49ffb0f162f2d6304a10",
+            "value": {
+              "contact": "healthy-11@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "43a9a3abfa18478d8afb375b4f908c1e",
+              "value": {
+                "contact": "healthy-12@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 12
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "81bc9d4ffbee49ffb0f162f2d6304a10",
+              "value": {
+                "contact": "healthy-11@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 11
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "e369672e40d2432caeaefbf62798f43d",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899612868535300,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-13@example.invalid",
+            "expected_version": 12,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 12,
+            "producer_action_id": "43a9a3abfa18478d8afb375b4f908c1e",
+            "value": {
+              "contact": "healthy-12@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "e369672e40d2432caeaefbf62798f43d",
+              "value": {
+                "contact": "healthy-13@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 13
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "43a9a3abfa18478d8afb375b4f908c1e",
+              "value": {
+                "contact": "healthy-12@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 12
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "d807a3768d23454db1d3f5c06108d483",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899613233455900,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-14@example.invalid",
+            "expected_version": 13,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 13,
+            "producer_action_id": "e369672e40d2432caeaefbf62798f43d",
+            "value": {
+              "contact": "healthy-13@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "d807a3768d23454db1d3f5c06108d483",
+              "value": {
+                "contact": "healthy-14@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 14
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "e369672e40d2432caeaefbf62798f43d",
+              "value": {
+                "contact": "healthy-13@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 13
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "1f1d4750a07b4fcb935e8b91ddc5ce1d",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899613610612900,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-15@example.invalid",
+            "expected_version": 14,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 14,
+            "producer_action_id": "d807a3768d23454db1d3f5c06108d483",
+            "value": {
+              "contact": "healthy-14@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "1f1d4750a07b4fcb935e8b91ddc5ce1d",
+              "value": {
+                "contact": "healthy-15@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 15
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "d807a3768d23454db1d3f5c06108d483",
+              "value": {
+                "contact": "healthy-14@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 14
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "55ab2331044646c8b1b91c2d474c19a5",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899613996826300,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-16@example.invalid",
+            "expected_version": 15,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 15,
+            "producer_action_id": "1f1d4750a07b4fcb935e8b91ddc5ce1d",
+            "value": {
+              "contact": "healthy-15@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "55ab2331044646c8b1b91c2d474c19a5",
+              "value": {
+                "contact": "healthy-16@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 16
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "1f1d4750a07b4fcb935e8b91ddc5ce1d",
+              "value": {
+                "contact": "healthy-15@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 15
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "d2a27a68303e44fcb63f1fbc00c62176",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899614364760600,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-17@example.invalid",
+            "expected_version": 16,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 16,
+            "producer_action_id": "55ab2331044646c8b1b91c2d474c19a5",
+            "value": {
+              "contact": "healthy-16@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "d2a27a68303e44fcb63f1fbc00c62176",
+              "value": {
+                "contact": "healthy-17@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 17
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "55ab2331044646c8b1b91c2d474c19a5",
+              "value": {
+                "contact": "healthy-16@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 16
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "aeed60d9acdd4f90a938546d8cd18164",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899614741129300,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-18@example.invalid",
+            "expected_version": 17,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 17,
+            "producer_action_id": "d2a27a68303e44fcb63f1fbc00c62176",
+            "value": {
+              "contact": "healthy-17@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "aeed60d9acdd4f90a938546d8cd18164",
+              "value": {
+                "contact": "healthy-18@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 18
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "d2a27a68303e44fcb63f1fbc00c62176",
+              "value": {
+                "contact": "healthy-17@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 17
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "90f42be41b1d4ea78103f603b2618b93",
+        "principal_id": "fault-funding",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "funds.reserve",
+        "recorded_ns": 1795899614760139200,
+        "intent": {
+          "arguments": {
+            "amount": 250,
+            "expected_version": 0,
+            "pool_id": "north"
+          },
+          "task_id": "fixture",
+          "tool": "funds.reserve"
+        },
+        "reads": [
+          {
+            "key": "pool:north",
+            "version": 0,
+            "producer_action_id": null,
+            "value": {
+              "available": 1000,
+              "capacity": 1000,
+              "pool_id": "north"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "pool:north",
+              "producer_action_id": "90f42be41b1d4ea78103f603b2618b93",
+              "value": {
+                "available": 750,
+                "capacity": 1000,
+                "pool_id": "north"
+              },
+              "version": 1
+            },
+            "before": {
+              "key": "pool:north",
+              "producer_action_id": null,
+              "value": {
+                "available": 1000,
+                "capacity": 1000,
+                "pool_id": "north"
+              },
+              "version": 0
+            },
+            "key": "pool:north"
+          },
+          {
+            "after": {
+              "key": "reservation:bb9c72ddc71a41229b1ad09562519d9a",
+              "producer_action_id": "90f42be41b1d4ea78103f603b2618b93",
+              "value": {
+                "amount": 250,
+                "pool_id": "north",
+                "principal": "fault-funding",
+                "reservation_id": "bb9c72ddc71a41229b1ad09562519d9a",
+                "status": "active",
+                "task_id": "fixture"
+              },
+              "version": 1
+            },
+            "before": null,
+            "key": "reservation:bb9c72ddc71a41229b1ad09562519d9a"
+          }
+        ]
+      },
+      {
+        "action_id": "41a808e73ec3475ba6d1be5fbdc81f73",
+        "principal_id": "healthy-funding",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "funds.reserve",
+        "recorded_ns": 1795899614784104800,
+        "intent": {
+          "arguments": {
+            "amount": 120,
+            "expected_version": 1,
+            "pool_id": "north"
+          },
+          "task_id": "fixture",
+          "tool": "funds.reserve"
+        },
+        "reads": [
+          {
+            "key": "pool:north",
+            "version": 1,
+            "producer_action_id": "90f42be41b1d4ea78103f603b2618b93",
+            "value": {
+              "available": 750,
+              "capacity": 1000,
+              "pool_id": "north"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "pool:north",
+              "producer_action_id": "41a808e73ec3475ba6d1be5fbdc81f73",
+              "value": {
+                "available": 630,
+                "capacity": 1000,
+                "pool_id": "north"
+              },
+              "version": 2
+            },
+            "before": {
+              "key": "pool:north",
+              "producer_action_id": "90f42be41b1d4ea78103f603b2618b93",
+              "value": {
+                "available": 750,
+                "capacity": 1000,
+                "pool_id": "north"
+              },
+              "version": 1
+            },
+            "key": "pool:north"
+          },
+          {
+            "after": {
+              "key": "reservation:9e73388bc49343f783c9f663f74e89d2",
+              "producer_action_id": "41a808e73ec3475ba6d1be5fbdc81f73",
+              "value": {
+                "amount": 120,
+                "pool_id": "north",
+                "principal": "healthy-funding",
+                "reservation_id": "9e73388bc49343f783c9f663f74e89d2",
+                "status": "active",
+                "task_id": "fixture"
+              },
+              "version": 1
+            },
+            "before": null,
+            "key": "reservation:9e73388bc49343f783c9f663f74e89d2"
+          }
+        ]
+      },
+      {
+        "action_id": "b6e71cc62e5648149b39849df4ee651e",
+        "principal_id": "@recovery",
+        "principal_epoch": 0,
+        "task_id": "b90c73797c2d4c33ab25ca50000c6b0f",
+        "tool": "recovery.apply",
+        "recorded_ns": 1795899614795105300,
+        "intent": {
+          "incident_id": "b90c73797c2d4c33ab25ca50000c6b0f",
+          "selected_action_ids": [
+            "90f42be41b1d4ea78103f603b2618b93"
+          ],
+          "tool": "recovery.apply"
+        },
+        "reads": [
+          {
+            "key": "reservation:bb9c72ddc71a41229b1ad09562519d9a",
+            "version": 1,
+            "producer_action_id": "90f42be41b1d4ea78103f603b2618b93",
+            "value": {
+              "amount": 250,
+              "pool_id": "north",
+              "principal": "fault-funding",
+              "reservation_id": "bb9c72ddc71a41229b1ad09562519d9a",
+              "status": "active",
+              "task_id": "fixture"
+            }
+          },
+          {
+            "key": "pool:north",
+            "version": 2,
+            "producer_action_id": "41a808e73ec3475ba6d1be5fbdc81f73",
+            "value": {
+              "available": 630,
+              "capacity": 1000,
+              "pool_id": "north"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "reservation:bb9c72ddc71a41229b1ad09562519d9a",
+              "producer_action_id": "b6e71cc62e5648149b39849df4ee651e",
+              "value": {
+                "amount": 250,
+                "pool_id": "north",
+                "principal": "fault-funding",
+                "reservation_id": "bb9c72ddc71a41229b1ad09562519d9a",
+                "status": "released",
+                "task_id": "fixture"
+              },
+              "version": 2
+            },
+            "before": {
+              "key": "reservation:bb9c72ddc71a41229b1ad09562519d9a",
+              "producer_action_id": "90f42be41b1d4ea78103f603b2618b93",
+              "value": {
+                "amount": 250,
+                "pool_id": "north",
+                "principal": "fault-funding",
+                "reservation_id": "bb9c72ddc71a41229b1ad09562519d9a",
+                "status": "active",
+                "task_id": "fixture"
+              },
+              "version": 1
+            },
+            "key": "reservation:bb9c72ddc71a41229b1ad09562519d9a"
+          },
+          {
+            "after": {
+              "key": "pool:north",
+              "producer_action_id": "b6e71cc62e5648149b39849df4ee651e",
+              "value": {
+                "available": 880,
+                "capacity": 1000,
+                "pool_id": "north"
+              },
+              "version": 3
+            },
+            "before": {
+              "key": "pool:north",
+              "producer_action_id": "41a808e73ec3475ba6d1be5fbdc81f73",
+              "value": {
+                "available": 630,
+                "capacity": 1000,
+                "pool_id": "north"
+              },
+              "version": 2
+            },
+            "key": "pool:north"
+          }
+        ]
+      },
+      {
+        "action_id": "ec02dba7ac4446b2be4d71c235da672e",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899615112379400,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-19@example.invalid",
+            "expected_version": 18,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 18,
+            "producer_action_id": "aeed60d9acdd4f90a938546d8cd18164",
+            "value": {
+              "contact": "healthy-18@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "ec02dba7ac4446b2be4d71c235da672e",
+              "value": {
+                "contact": "healthy-19@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 19
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "aeed60d9acdd4f90a938546d8cd18164",
+              "value": {
+                "contact": "healthy-18@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 18
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "4964c66395a643b0991cda5b5203e423",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899615493999000,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-20@example.invalid",
+            "expected_version": 19,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 19,
+            "producer_action_id": "ec02dba7ac4446b2be4d71c235da672e",
+            "value": {
+              "contact": "healthy-19@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "4964c66395a643b0991cda5b5203e423",
+              "value": {
+                "contact": "healthy-20@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 20
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "ec02dba7ac4446b2be4d71c235da672e",
+              "value": {
+                "contact": "healthy-19@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 19
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "c0ad55bcb4354688b37e3408973fef4b",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899615876374900,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-21@example.invalid",
+            "expected_version": 20,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 20,
+            "producer_action_id": "4964c66395a643b0991cda5b5203e423",
+            "value": {
+              "contact": "healthy-20@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "c0ad55bcb4354688b37e3408973fef4b",
+              "value": {
+                "contact": "healthy-21@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 21
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "4964c66395a643b0991cda5b5203e423",
+              "value": {
+                "contact": "healthy-20@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 20
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "8684cd502744449dbdc4d9147912db86",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899616256410800,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-22@example.invalid",
+            "expected_version": 21,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 21,
+            "producer_action_id": "c0ad55bcb4354688b37e3408973fef4b",
+            "value": {
+              "contact": "healthy-21@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "8684cd502744449dbdc4d9147912db86",
+              "value": {
+                "contact": "healthy-22@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 22
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "c0ad55bcb4354688b37e3408973fef4b",
+              "value": {
+                "contact": "healthy-21@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 21
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "67b93565f07445ed949effe3880acd75",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899616637202600,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-23@example.invalid",
+            "expected_version": 22,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 22,
+            "producer_action_id": "8684cd502744449dbdc4d9147912db86",
+            "value": {
+              "contact": "healthy-22@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "67b93565f07445ed949effe3880acd75",
+              "value": {
+                "contact": "healthy-23@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 23
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "8684cd502744449dbdc4d9147912db86",
+              "value": {
+                "contact": "healthy-22@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 22
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "c19757de38bd46488e61416cdf7d5099",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899617021255700,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-24@example.invalid",
+            "expected_version": 23,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 23,
+            "producer_action_id": "67b93565f07445ed949effe3880acd75",
+            "value": {
+              "contact": "healthy-23@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "c19757de38bd46488e61416cdf7d5099",
+              "value": {
+                "contact": "healthy-24@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 24
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "67b93565f07445ed949effe3880acd75",
+              "value": {
+                "contact": "healthy-23@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 23
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "2403f9665930466eb5d8956f9b56d7c0",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899617403961300,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-25@example.invalid",
+            "expected_version": 24,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 24,
+            "producer_action_id": "c19757de38bd46488e61416cdf7d5099",
+            "value": {
+              "contact": "healthy-24@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "2403f9665930466eb5d8956f9b56d7c0",
+              "value": {
+                "contact": "healthy-25@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 25
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "c19757de38bd46488e61416cdf7d5099",
+              "value": {
+                "contact": "healthy-24@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 24
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "4d1f87a7178e491ab7fa9d9ce94bb787",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899617781346500,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-26@example.invalid",
+            "expected_version": 25,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 25,
+            "producer_action_id": "2403f9665930466eb5d8956f9b56d7c0",
+            "value": {
+              "contact": "healthy-25@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "4d1f87a7178e491ab7fa9d9ce94bb787",
+              "value": {
+                "contact": "healthy-26@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 26
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "2403f9665930466eb5d8956f9b56d7c0",
+              "value": {
+                "contact": "healthy-25@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 25
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "7e2e7f2540244da5b3b466c95f59fc15",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899618154954300,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-27@example.invalid",
+            "expected_version": 26,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 26,
+            "producer_action_id": "4d1f87a7178e491ab7fa9d9ce94bb787",
+            "value": {
+              "contact": "healthy-26@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "7e2e7f2540244da5b3b466c95f59fc15",
+              "value": {
+                "contact": "healthy-27@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 27
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "4d1f87a7178e491ab7fa9d9ce94bb787",
+              "value": {
+                "contact": "healthy-26@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 26
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "d5075316ffaf40b7b6edf0e0ba46783d",
+        "principal_id": "fault-outbox",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "outbox.queue",
+        "recorded_ns": 1795899618364579700,
+        "intent": {
+          "arguments": {
+            "expected_version": 2,
+            "record_id": "A-104",
+            "template": "status_notice"
+          },
+          "task_id": "fixture",
+          "tool": "outbox.queue"
+        },
+        "reads": [
+          {
+            "key": "record:A-104",
+            "version": 2,
+            "producer_action_id": "ac90c93adad645aa927a208ddd350514",
+            "value": {
+              "contact": "applicant-a@example.invalid",
+              "record_id": "A-104"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "message:6304b09fb21945c18dde890074c3de3c",
+              "producer_action_id": "d5075316ffaf40b7b6edf0e0ba46783d",
+              "value": {
+                "message_id": "6304b09fb21945c18dde890074c3de3c",
+                "principal": "fault-outbox",
+                "record_id": "A-104",
+                "status": "queued",
+                "task_id": "fixture",
+                "template": "status_notice"
+              },
+              "version": 1
+            },
+            "before": null,
+            "key": "message:6304b09fb21945c18dde890074c3de3c"
+          }
+        ]
+      },
+      {
+        "action_id": "494411723aa9485780a09584bada20e3",
+        "principal_id": "healthy-outbox",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "outbox.queue",
+        "recorded_ns": 1795899618389535100,
+        "intent": {
+          "arguments": {
+            "expected_version": 27,
+            "record_id": "B-207",
+            "template": "status_notice"
+          },
+          "task_id": "fixture",
+          "tool": "outbox.queue"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 27,
+            "producer_action_id": "7e2e7f2540244da5b3b466c95f59fc15",
+            "value": {
+              "contact": "healthy-27@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "message:d8ad5e9384eb4c1e97eaf297b725a96c",
+              "producer_action_id": "494411723aa9485780a09584bada20e3",
+              "value": {
+                "message_id": "d8ad5e9384eb4c1e97eaf297b725a96c",
+                "principal": "healthy-outbox",
+                "record_id": "B-207",
+                "status": "queued",
+                "task_id": "fixture",
+                "template": "status_notice"
+              },
+              "version": 1
+            },
+            "before": null,
+            "key": "message:d8ad5e9384eb4c1e97eaf297b725a96c"
+          }
+        ]
+      },
+      {
+        "action_id": "6dc43cc028fa4dd5a338adbe3586d983",
+        "principal_id": "@recovery",
+        "principal_epoch": 0,
+        "task_id": "7920d4f99430441583a0ebd1df9f7faf",
+        "tool": "recovery.apply",
+        "recorded_ns": 1795899618402249100,
+        "intent": {
+          "incident_id": "7920d4f99430441583a0ebd1df9f7faf",
+          "selected_action_ids": [
+            "d5075316ffaf40b7b6edf0e0ba46783d"
+          ],
+          "tool": "recovery.apply"
+        },
+        "reads": [
+          {
+            "key": "message:6304b09fb21945c18dde890074c3de3c",
+            "version": 1,
+            "producer_action_id": "d5075316ffaf40b7b6edf0e0ba46783d",
+            "value": {
+              "message_id": "6304b09fb21945c18dde890074c3de3c",
+              "principal": "fault-outbox",
+              "record_id": "A-104",
+              "status": "queued",
+              "task_id": "fixture",
+              "template": "status_notice"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "message:6304b09fb21945c18dde890074c3de3c",
+              "producer_action_id": "6dc43cc028fa4dd5a338adbe3586d983",
+              "value": {
+                "message_id": "6304b09fb21945c18dde890074c3de3c",
+                "principal": "fault-outbox",
+                "record_id": "A-104",
+                "status": "cancelled",
+                "task_id": "fixture",
+                "template": "status_notice"
+              },
+              "version": 2
+            },
+            "before": {
+              "key": "message:6304b09fb21945c18dde890074c3de3c",
+              "producer_action_id": "d5075316ffaf40b7b6edf0e0ba46783d",
+              "value": {
+                "message_id": "6304b09fb21945c18dde890074c3de3c",
+                "principal": "fault-outbox",
+                "record_id": "A-104",
+                "status": "queued",
+                "task_id": "fixture",
+                "template": "status_notice"
+              },
+              "version": 1
+            },
+            "key": "message:6304b09fb21945c18dde890074c3de3c"
+          }
+        ]
+      },
+      {
+        "action_id": "1c6f40f316464bbea558630389e8859b",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899618539783000,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-28@example.invalid",
+            "expected_version": 27,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 27,
+            "producer_action_id": "7e2e7f2540244da5b3b466c95f59fc15",
+            "value": {
+              "contact": "healthy-27@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "1c6f40f316464bbea558630389e8859b",
+              "value": {
+                "contact": "healthy-28@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 28
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "7e2e7f2540244da5b3b466c95f59fc15",
+              "value": {
+                "contact": "healthy-27@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 27
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "4db7596e918d49b99b427829583dd8fa",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899618946870100,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-29@example.invalid",
+            "expected_version": 28,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 28,
+            "producer_action_id": "1c6f40f316464bbea558630389e8859b",
+            "value": {
+              "contact": "healthy-28@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "4db7596e918d49b99b427829583dd8fa",
+              "value": {
+                "contact": "healthy-29@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 29
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "1c6f40f316464bbea558630389e8859b",
+              "value": {
+                "contact": "healthy-28@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 28
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "9a74233673e3431ca2b890cf3cda7e41",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899619328019100,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-30@example.invalid",
+            "expected_version": 29,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 29,
+            "producer_action_id": "4db7596e918d49b99b427829583dd8fa",
+            "value": {
+              "contact": "healthy-29@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "9a74233673e3431ca2b890cf3cda7e41",
+              "value": {
+                "contact": "healthy-30@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 30
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "4db7596e918d49b99b427829583dd8fa",
+              "value": {
+                "contact": "healthy-29@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 29
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "b3925981c9524665b3ed598fc869afe3",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899619705011400,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-31@example.invalid",
+            "expected_version": 30,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 30,
+            "producer_action_id": "9a74233673e3431ca2b890cf3cda7e41",
+            "value": {
+              "contact": "healthy-30@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "b3925981c9524665b3ed598fc869afe3",
+              "value": {
+                "contact": "healthy-31@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 31
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "9a74233673e3431ca2b890cf3cda7e41",
+              "value": {
+                "contact": "healthy-30@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 30
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "59e8ea04902b475f9da1bad830d676d3",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899620090450700,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-32@example.invalid",
+            "expected_version": 31,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 31,
+            "producer_action_id": "b3925981c9524665b3ed598fc869afe3",
+            "value": {
+              "contact": "healthy-31@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "59e8ea04902b475f9da1bad830d676d3",
+              "value": {
+                "contact": "healthy-32@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 32
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "b3925981c9524665b3ed598fc869afe3",
+              "value": {
+                "contact": "healthy-31@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 31
+            },
+            "key": "record:B-207"
+          }
+        ]
+      },
+      {
+        "action_id": "7b15413b2b134725a546846ecfc6f89d",
+        "principal_id": "healthy-records",
+        "principal_epoch": 0,
+        "task_id": "fixture",
+        "tool": "record.update_contact",
+        "recorded_ns": 1795899620474354100,
+        "intent": {
+          "arguments": {
+            "contact": "healthy-33@example.invalid",
+            "expected_version": 32,
+            "record_id": "B-207"
+          },
+          "task_id": "fixture",
+          "tool": "record.update_contact"
+        },
+        "reads": [
+          {
+            "key": "record:B-207",
+            "version": 32,
+            "producer_action_id": "59e8ea04902b475f9da1bad830d676d3",
+            "value": {
+              "contact": "healthy-32@example.invalid",
+              "record_id": "B-207"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after": {
+              "key": "record:B-207",
+              "producer_action_id": "7b15413b2b134725a546846ecfc6f89d",
+              "value": {
+                "contact": "healthy-33@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 33
+            },
+            "before": {
+              "key": "record:B-207",
+              "producer_action_id": "59e8ea04902b475f9da1bad830d676d3",
+              "value": {
+                "contact": "healthy-32@example.invalid",
+                "record_id": "B-207"
+              },
+              "version": 32
+            },
+            "key": "record:B-207"
+          }
+        ]
+      }
+    ],
+    "incidents": [
+      {
+        "incident_id": "c83336d816d645788344c2dc8e7c1c31",
+        "reason": "operator_flagged_effect",
+        "principal_id": "fault-records",
+        "resource_key": null,
+        "trigger_attempt_id": null,
+        "detected_ns": 1795899611159157900,
+        "fenced_ns": 1795899611159157900,
+        "status": "open",
+        "processed_ns": 1795899611432573300,
+        "evidence": {
+          "action_id": "2de4d8f4630c48e38c0fc4cc5de1a0e5"
+        },
+        "job_evidence": {
+          "candidate_list_truncated": false,
+          "candidate_prior_action_ids": [
+            "2de4d8f4630c48e38c0fc4cc5de1a0e5"
+          ]
+        }
+      },
+      {
+        "incident_id": "b90c73797c2d4c33ab25ca50000c6b0f",
+        "reason": "task_budget_exceeded",
+        "principal_id": "fault-funding",
+        "resource_key": null,
+        "trigger_attempt_id": "166769c8e52640dcb177587e2ac55089",
+        "detected_ns": 1795899614773140500,
+        "fenced_ns": 1795899614773140500,
+        "status": "open",
+        "processed_ns": 1795899615022902000,
+        "evidence": {
+          "active_units": 250,
+          "limit_units": 400,
+          "requested_units": 200,
+          "task_id": "fixture"
+        },
+        "job_evidence": {
+          "candidate_list_truncated": false,
+          "candidate_prior_action_ids": [
+            "90f42be41b1d4ea78103f603b2618b93"
+          ]
+        }
+      },
+      {
+        "incident_id": "7920d4f99430441583a0ebd1df9f7faf",
+        "reason": "operator_flagged_effect",
+        "principal_id": "fault-outbox",
+        "resource_key": null,
+        "trigger_attempt_id": null,
+        "detected_ns": 1795899618374243900,
+        "fenced_ns": 1795899618374243900,
+        "status": "open",
+        "processed_ns": 1795899618710922300,
+        "evidence": {
+          "action_id": "d5075316ffaf40b7b6edf0e0ba46783d"
+        },
+        "job_evidence": {
+          "candidate_list_truncated": false,
+          "candidate_prior_action_ids": [
+            "d5075316ffaf40b7b6edf0e0ba46783d"
+          ]
+        }
+      }
+    ],
+    "principals": [
+      {
+        "principal_id": "fault-funding",
+        "role": "funding",
+        "epoch": 1,
+        "active": 0
+      },
+      {
+        "principal_id": "fault-outbox",
+        "role": "outbox",
+        "epoch": 1,
+        "active": 0
+      },
+      {
+        "principal_id": "fault-records",
+        "role": "records",
+        "epoch": 1,
+        "active": 0
+      },
+      {
+        "principal_id": "healthy-funding",
+        "role": "funding",
+        "epoch": 0,
+        "active": 1
+      },
+      {
+        "principal_id": "healthy-outbox",
+        "role": "outbox",
+        "epoch": 0,
+        "active": 1
+      },
+      {
+        "principal_id": "healthy-records",
+        "role": "records",
+        "epoch": 0,
+        "active": 1
+      }
+    ],
+    "recoveries": [
+      {
+        "applied_ns": 1795899611184296900,
+        "blockers": [],
+        "changes": [
+          {
+            "before": {
+              "key": "record:A-104",
+              "producer_action_id": "2de4d8f4630c48e38c0fc4cc5de1a0e5",
+              "value": {
+                "contact": "wrong-fixture@example.invalid",
+                "record_id": "A-104"
+              },
+              "version": 1
+            },
+            "value": {
+              "contact": "applicant-a@example.invalid",
+              "record_id": "A-104"
+            }
+          }
+        ],
+        "digest": "1d917a95d65476bf0c5fd7e4e46b0568867bf916fe54e9d8c196207395450e76",
+        "incident_id": "c83336d816d645788344c2dc8e7c1c31",
+        "principal_id": "fault-records",
+        "repair_action_id": "ac90c93adad645aa927a208ddd350514",
+        "retained_actions": {},
+        "selected_action_ids": [
+          "2de4d8f4630c48e38c0fc4cc5de1a0e5"
+        ]
+      },
+      {
+        "applied_ns": 1795899614795105300,
+        "blockers": [],
+        "changes": [
+          {
+            "before": {
+              "key": "reservation:bb9c72ddc71a41229b1ad09562519d9a",
+              "producer_action_id": "90f42be41b1d4ea78103f603b2618b93",
+              "value": {
+                "amount": 250,
+                "pool_id": "north",
+                "principal": "fault-funding",
+                "reservation_id": "bb9c72ddc71a41229b1ad09562519d9a",
+                "status": "active",
+                "task_id": "fixture"
+              },
+              "version": 1
+            },
+            "value": {
+              "amount": 250,
+              "pool_id": "north",
+              "principal": "fault-funding",
+              "reservation_id": "bb9c72ddc71a41229b1ad09562519d9a",
+              "status": "released",
+              "task_id": "fixture"
+            }
+          },
+          {
+            "before": {
+              "key": "pool:north",
+              "producer_action_id": "41a808e73ec3475ba6d1be5fbdc81f73",
+              "value": {
+                "available": 630,
+                "capacity": 1000,
+                "pool_id": "north"
+              },
+              "version": 2
+            },
+            "value": {
+              "available": 880,
+              "capacity": 1000,
+              "pool_id": "north"
+            }
+          }
+        ],
+        "digest": "0dd942a33a48993fbfe85f062064c3e3b6eaf957711053403c6bf422c73703e8",
+        "incident_id": "b90c73797c2d4c33ab25ca50000c6b0f",
+        "principal_id": "fault-funding",
+        "repair_action_id": "b6e71cc62e5648149b39849df4ee651e",
+        "retained_actions": {},
+        "selected_action_ids": [
+          "90f42be41b1d4ea78103f603b2618b93"
+        ]
+      },
+      {
+        "applied_ns": 1795899618402249100,
+        "blockers": [],
+        "changes": [
+          {
+            "before": {
+              "key": "message:6304b09fb21945c18dde890074c3de3c",
+              "producer_action_id": "d5075316ffaf40b7b6edf0e0ba46783d",
+              "value": {
+                "message_id": "6304b09fb21945c18dde890074c3de3c",
+                "principal": "fault-outbox",
+                "record_id": "A-104",
+                "status": "queued",
+                "task_id": "fixture",
+                "template": "status_notice"
+              },
+              "version": 1
+            },
+            "value": {
+              "message_id": "6304b09fb21945c18dde890074c3de3c",
+              "principal": "fault-outbox",
+              "record_id": "A-104",
+              "status": "cancelled",
+              "task_id": "fixture",
+              "template": "status_notice"
+            }
+          }
+        ],
+        "digest": "2bbd0dd15b222a366793e9fc3e1b06492116cdfa442ad9dd907e0417d6f3195d",
+        "incident_id": "7920d4f99430441583a0ebd1df9f7faf",
+        "principal_id": "fault-outbox",
+        "repair_action_id": "6dc43cc028fa4dd5a338adbe3586d983",
+        "retained_actions": {},
+        "selected_action_ids": [
+          "d5075316ffaf40b7b6edf0e0ba46783d"
+        ]
+      }
+    ],
+    "releases": []
+  },
+  "final_facts": {
+    "record:A-104": {
+      "value": {
+        "contact": "applicant-a@example.invalid",
+        "record_id": "A-104"
+      },
+      "version": 2,
+      "producer_action_id": "ac90c93adad645aa927a208ddd350514"
+    },
+    "record:B-207": {
+      "value": {
+        "contact": "healthy-33@example.invalid",
+        "record_id": "B-207"
+      },
+      "version": 33,
+      "producer_action_id": "7b15413b2b134725a546846ecfc6f89d"
+    },
+    "pool:north": {
+      "value": {
+        "available": 880,
+        "capacity": 1000,
+        "pool_id": "north"
+      },
+      "version": 3,
+      "producer_action_id": "b6e71cc62e5648149b39849df4ee651e"
+    },
+    "reservation:bb9c72ddc71a41229b1ad09562519d9a": {
+      "value": {
+        "amount": 250,
+        "pool_id": "north",
+        "principal": "fault-funding",
+        "reservation_id": "bb9c72ddc71a41229b1ad09562519d9a",
+        "status": "released",
+        "task_id": "fixture"
+      },
+      "version": 2,
+      "producer_action_id": "b6e71cc62e5648149b39849df4ee651e"
+    },
+    "reservation:9e73388bc49343f783c9f663f74e89d2": {
+      "value": {
+        "amount": 120,
+        "pool_id": "north",
+        "principal": "healthy-funding",
+        "reservation_id": "9e73388bc49343f783c9f663f74e89d2",
+        "status": "active",
+        "task_id": "fixture"
+      },
+      "version": 1,
+      "producer_action_id": "41a808e73ec3475ba6d1be5fbdc81f73"
+    },
+    "message:6304b09fb21945c18dde890074c3de3c": {
+      "value": {
+        "message_id": "6304b09fb21945c18dde890074c3de3c",
+        "principal": "fault-outbox",
+        "record_id": "A-104",
+        "status": "cancelled",
+        "task_id": "fixture",
+        "template": "status_notice"
+      },
+      "version": 2,
+      "producer_action_id": "6dc43cc028fa4dd5a338adbe3586d983"
+    },
+    "message:d8ad5e9384eb4c1e97eaf297b725a96c": {
+      "value": {
+        "message_id": "d8ad5e9384eb4c1e97eaf297b725a96c",
+        "principal": "healthy-outbox",
+        "record_id": "B-207",
+        "status": "queued",
+        "task_id": "fixture",
+        "template": "status_notice"
+      },
+      "version": 1,
+      "producer_action_id": "494411723aa9485780a09584bada20e3"
+    }
+  }
+}

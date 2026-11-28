@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="42" time="7.115" timestamp="2026-11-28T22:09:10.840378">
+    <testcase classname="tests.test_aftershock" name="test_cascade_repairs_and_preserves_latest_valid_work" time="0.215" />
+    <testcase classname="tests.test_aftershock" name="test_stale_rehearsal_preserves_correction_and_fresh_plan_skips_score" time="0.110" />
+    <testcase classname="tests.test_aftershock" name="test_reopen_mid_incident_and_recover_missing_award" time="0.093" />
+    <testcase classname="tests.test_aftershock" name="test_repair_preserves_unchanged_downstream_outcomes" time="0.071" />
+    <testcase classname="tests.test_aftershock" name="test_shared_pool_repairs_missed_award_and_preserves_independent_case" time="0.139" />
+    <testcase classname="tests.test_aftershock" name="test_pre_dispatch_holds_missing_or_ambiguous_evidence_and_delivers_once" time="0.087" />
+    <testcase classname="tests.test_aftershock" name="test_legacy_delivery_creates_idempotent_follow_up_and_keeps_delivery_history" time="0.088" />
+    <testcase classname="tests.test_aftershock" name="test_evidence_change_invalidates_plan_and_fences_shared_pool" time="0.141" />
+    <testcase classname="tests.test_aftershock" name="test_worker_on_separate_thread_is_fenced_and_other_case_progresses" time="0.107" />
+    <testcase classname="tests.test_aftershock" name="test_reset_fences_preexisting_claims_and_denied_roles_leave_state_intact" time="0.042" />
+    <testcase classname="tests.test_aftershock" name="test_http_scenarios_and_receipt" time="0.271" />
+    <testcase classname="tests.test_counterfactual" name="test_checked_progress_and_both_jury_outcomes[registrar-68-B-207]" time="0.214" />
+    <testcase classname="tests.test_counterfactual" name="test_checked_progress_and_both_jury_outcomes[exam_office-86-A-104]" time="0.200" />
+    <testcase classname="tests.test_counterfactual" name="test_rejects_stale_tampered_uncovered_and_legacy_paths" time="0.142" />
+    <testcase classname="tests.test_counterfactual" name="test_branch_cap_and_disagreement_fail_closed" time="0.098" />
+    <testcase classname="tests.test_counterfactual" name="test_counterfactual_http_and_existing_reset" time="0.178" />
+    <testcase classname="tests.test_counterfactual" name="test_sqlite_journal_policy" time="0.001" />
+    <testcase classname="tests.test_external_gateway" name="test_external_identity_versioned_read_write_and_replays" time="0.151" />
+    <testcase classname="tests.test_external_gateway" name="test_untrusted_actor_and_bad_requests_do_not_create_effects" time="0.110" />
+    <testcase classname="tests.test_external_gateway" name="test_shared_funding_and_simulated_outbox_contracts" time="0.192" />
+    <testcase classname="tests.test_external_gateway" name="test_cli_stores_do_not_open_each_others_database" time="0.053" />
+    <testcase classname="tests.test_external_monitor" name="test_budget_quarantine_fences_pending_write_while_healthy_pool_continues" time="0.103" />
+    <testcase classname="tests.test_external_monitor" name="test_valid_unauthorized_write_fences_only_caller_and_stale_retry_is_ordinary" time="0.075" />
+    <testcase classname="tests.test_external_monitor" name="test_background_monitor_holds_inconsistent_pool_without_blaming_reporter" time="0.081" />
+    <testcase classname="tests.test_external_monitor" name="test_stage_three_audit_migrates_without_rewriting_prior_attempts" time="0.085" />
+    <testcase classname="tests.test_external_monitor" name="test_restart_does_not_reseed_a_missing_pool" time="0.029" />
+    <testcase classname="tests.test_external_recovery" name="test_http_agent_funding_compensation_preserves_healthy_and_valid_suspect_work" time="0.181" />
+    <testcase classname="tests.test_external_recovery" name="test_contact_recovery_retains_later_explicit_noop_and_restores_other_record" time="0.084" />
+    <testcase classname="tests.test_external_recovery" name="test_contact_recovery_blocks_live_dependent_message_then_restores_after_cancel" time="0.065" />
+    <testcase classname="tests.test_external_recovery" name="test_outbox_rollback_cancels_selected_queue_and_reverses_selected_cancel" time="0.071" />
+    <testcase classname="tests.test_external_recovery" name="test_reversing_a_release_does_not_displace_healthy_funding" time="0.072" />
+    <testcase classname="tests.test_external_recovery" name="test_recovery_index_backfills_existing_effects_and_tracks_new_compensations" time="0.059" />
+    <testcase classname="tests.test_external_recovery" name="test_missing_index_entry_blocks_incomplete_history" time="0.041" />
+    <testcase classname="tests.test_external_recovery" name="test_funding_recovery_respects_grant_after_other_valid_reservation" time="0.054" />
+    <testcase classname="tests.test_external_recovery" name="test_cancel_recovery_cannot_requeue_message_with_repaired_contact_dependency" time="0.072" />
+    <testcase classname="tests.test_finale_demo" name="test_offline_capture_checks_the_displayed_values_against_committed_evidence" time="0.089" />
+    <testcase classname="tests.test_judge" name="test_contract_matches_the_authenticated_role" time="0.033" />
+    <testcase classname="tests.test_judge" name="test_fresh_judge_faults_and_independent_snapshot_grade" time="1.364" />
+    <testcase classname="tests.test_judge" name="test_fixture_commitment_rejects_changed_bytes_before_parsing" time="0.013" />
+    <testcase classname="tests.test_seed_mcp" name="test_reviewed_release_fences_old_admission_and_keeps_receipts" time="0.127" />
+    <testcase classname="tests.test_seed_mcp" name="test_mcp_stateless_wire_health_and_local_transport" time="0.064" />
+    <testcase classname="tests.test_seed_mcp" name="test_demo_data_isolated_and_missing_demo_has_guidance" time="0.121" />
+  </testsuite>
+</testsuites>

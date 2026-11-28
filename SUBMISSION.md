@@ -6,7 +6,7 @@ AFTERSHOCK implements Sub-theme 03, The Kill Switch. The submission surface is t
 
 | Pack requirement | Implementation or artifact | Submission status |
 | --- | --- | --- |
-| Public HTTPS MCP reachable from any network | `render.yaml` defines a single always-on web service, `/healthz` and the MCP entry point. It uses provider-managed HTTPS. | Public deployment and off-network verification need a team hosting account and canonical repository. |
+| Public HTTPS MCP reachable from any network | `render.yaml` defines a single always-on web service, `/healthz` and the MCP entry point. It uses provider-managed HTTPS. | The GitHub repository is public. Deployment and off-network verification still need an authorized team hosting project. |
 | Open Streamable HTTP tools | `/mcp` uses the MCP Python SDK with no login, key or token. All tool calls operate on synthetic state in a workspace created by `reset_demo_data`. | Loopback run passed all 11 advertised tools in 17 calls. |
 | Explain every action and actor | `list_agents`, `get_action_log`, `get_alerts`, and `get_system_health` expose agents, read and write history, policy signals and system state. | Verified in the local protocol run. |
 | Quarantine one agent, preserve healthy work, undo selected changes, release agent | `quarantine_agent`, `run_agent_action`, `preview_rollback`, `rollback_agent`, and `release_agent` use the real effect ledger. Reactivation advances the epoch and retains the receipt and release review record. | The retained reservation kept its original action ID and version. The released agent completed a new write. |
@@ -27,7 +27,7 @@ python -m pytest -q
 
 The verifier checks tool discovery, an automatic alert, continued healthy writes, scoped rollback from 630 to 880 units, a blocked request while quarantined and a successful new 10-unit reservation after release. It also exercises a manual quarantine and release. The GitHub Actions workflow in `.github/workflows/verify.yml` runs the regression suite and the verifier against a live loopback MCP server. On a deployed endpoint, use the same verifier with the public `https://.../mcp` URL and run it from a network outside the team office or college. The simulator’s local browser and bearer-protected gateway are excluded from the public deployment.
 
-Current local evidence includes the [42-test regression run](.aftershock/seed-submission-tests.xml), the [17-call MCP audit](.aftershock/seed-mcp-evidence.json) and the [three-fault gateway smoke test](.aftershock/seed-finale-smoke.json). The video is a narrated replay of the verified MCP calls and results.
+Recorded local evidence includes the [42-test regression run](evidence/seed-submission-tests.xml), the [17-call MCP audit](evidence/seed-mcp-evidence.json), and the [three-fault gateway smoke test](evidence/seed-finale-smoke.json) with its [grading evidence](evidence/seed-finale-smoke-evidence.json). The video is a narrated replay of the verified MCP calls and results.
 
 ## Deployment
 
