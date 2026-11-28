@@ -1,0 +1,62 @@
+import pytest
+from fastapi.testclient import TestClient
+from mcp.server.fastmcp.exceptions import ToolError as MCPToolError
+
+from aftershock.external_gateway import ExternalGateway
+from aftershock.mcp_server import DemoStore, create_server
+
+
+def test_reviewed_release_fences_old_admission_and_keeps_receipts(tmp_path):
+    gateway = ExternalGateway(tmp_path / 'gateway.sqlite3')
+    auth = f"Bearer {gateway.provision('writer', 'records')}"
+    tool = 'record.update_contact'
+    payload = {'task_id': 'jury', 'arguments': {'record_id': 'A-104', 'expected_version': 0, 'contact': 'wrong@example.invalid'}}
+    status, wrong, _ = gateway.call(auth, tool, 'wrong', payload)
+    assert status == 200
+    old = gateway.admit(auth, tool)
+    incident = gateway.contain_action(wrong['action_id'])['incident_id']
+    with pytest.raises(ValueError, match='recovery receipt'):
+        gateway.release_agent('writer', incident, 'Review requested.')
+    plan = gateway.recovery_plan(incident, [wrong['action_id']])
+    gateway.apply_recovery(incident, [wrong['action_id']], plan['digest'])
+    released = gateway.release_agent('writer', incident, 'Review complete.')
+    assert released['active'] and released['epoch'] == 2
+    assert gateway.call(auth, tool, 'old', payload, admission=old)[1]['error'] == 'principal_quarantined'
+    valid = {'task_id': 'jury', 'arguments': {'record_id': 'A-104', 'expected_version': 2, 'contact': 'valid@example.invalid'}}
+    assert gateway.call(auth, tool, 'resumed', valid)[0] == 200
+    gateway.sweep()
+    newer = gateway.quarantine_agent('writer', 'Another incident.')
+    assert newer['incident_id'] != incident
+    assert not gateway.release_agent('writer', incident, 'Retry of prior review.')['active']
+    audit = ExternalGateway(gateway.path).audit()
+    assert len(audit['releases']) == 1 and audit['incidents'][0]['status'] == 'closed'
+    assert audit['incidents'][0]['job_evidence']['candidate_prior_action_ids'] == [wrong['action_id']]
+
+
+def test_mcp_stateless_wire_health_and_local_transport(tmp_path):
+    app = create_server(tmp_path).streamable_http_app()
+    with TestClient(app, base_url='http://127.0.0.1') as client:
+        assert client.get('/healthz').json()['status'] == 'ready'
+        reply = client.post('/mcp', headers={'Accept': 'application/json, text/event-stream'}, json={
+            'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {
+                'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'audit', 'version': '1'},
+            },
+        })
+        assert reply.status_code == 200 and reply.json()['result']['serverInfo']['name'] == 'AFTERSHOCK Kill Switch'
+        result = client.post('/mcp', headers={'Accept': 'application/json, text/event-stream'}, json={
+            'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list', 'params': {},
+        }).json()['result']['tools']
+        assert {'release_agent', 'reset_demo_data', 'rollback_agent'} <= {tool['name'] for tool in result}
+
+
+def test_demo_data_isolated_and_missing_demo_has_guidance(tmp_path):
+    store = DemoStore(tmp_path)
+    first = store.create()['demo_id']
+    second = store.create()['demo_id']
+    with store.use(first) as demo:
+        demo.gateway.quarantine_agent('reviewer', 'Review.')
+    with store.use(second) as demo:
+        assert not demo.gateway.audit()['incidents']
+    with pytest.raises(MCPToolError, match='reset_demo_data'):
+        with store.use('missing'):
+            pytest.fail('Unknown demo was accepted')

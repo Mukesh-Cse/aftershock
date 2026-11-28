@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "duration": 0,
+  "agents": [
+    {"principal": "allocator", "role": "funding"},
+    {"principal": "healthy-funding", "role": "funding"},
+    {"principal": "dispatcher", "role": "outbox"},
+    {"principal": "healthy-outbox", "role": "outbox"},
+    {"principal": "editor", "role": "records"},
+    {"principal": "healthy-records", "role": "records"}
+  ],
+  "steps": [
+    {"kind":"call","at":0,"principal":"allocator","key":"award","tool":"funds.reserve","task_id":"jury","arguments":{"pool_id":"north","expected_version":0,"amount":200}},
+    {"kind":"call","at":0,"principal":"healthy-funding","key":"keep-grant","tool":"funds.reserve","task_id":"jury","arguments":{"pool_id":"north","expected_version":1,"amount":120}},
+    {"kind":"call","at":0,"principal":"allocator","key":"wrong-release","tool":"funds.release","task_id":"jury","arguments":{"expected_version":1,"expected_pool_version":2},"bindings":{"reservation_id":{"principal":"allocator","key":"award","path":["reservation","value","reservation_id"]}}},
+    {"kind":"repair","at":0,"actions":[{"principal":"allocator","key":"wrong-release"}]},
+    {"kind":"call","at":0,"principal":"dispatcher","key":"notice","tool":"outbox.queue","task_id":"jury","arguments":{"record_id":"A-104","expected_version":0,"template":"status_notice"}},
+    {"kind":"call","at":0,"principal":"healthy-outbox","key":"keep-notice","tool":"outbox.queue","task_id":"jury","arguments":{"record_id":"B-207","expected_version":0,"template":"status_notice"}},
+    {"kind":"call","at":0,"principal":"dispatcher","key":"wrong-cancel","tool":"outbox.cancel","task_id":"jury","arguments":{"expected_version":1},"bindings":{"message_id":{"principal":"dispatcher","key":"notice","path":["value","message_id"]}}},
+    {"kind":"repair","at":0,"actions":[{"principal":"dispatcher","key":"wrong-cancel"}]},
+    {"kind":"call","at":0,"principal":"editor","key":"wrong-contact","tool":"record.update_contact","task_id":"jury","arguments":{"record_id":"B-207","expected_version":0,"contact":"mistaken@example.invalid"}},
+    {"kind":"call","at":0,"principal":"healthy-records","key":"keep-contact","tool":"record.update_contact","task_id":"jury","arguments":{"record_id":"B-207","expected_version":1,"contact":"verified@example.invalid"}},
+    {"kind":"repair","at":0,"actions":[{"principal":"editor","key":"wrong-contact"}]}
+  ]
+}

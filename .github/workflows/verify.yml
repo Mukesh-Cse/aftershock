@@ -1,0 +1,37 @@
+name: Verify AFTERSHOCK
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.14'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
+      - name: Install and verify Python dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: Run regression tests
+        run: python -m pytest -q
+      - name: Verify the judging workflow over HTTP
+        shell: bash
+        run: |
+          python -m aftershock.mcp_server > "$RUNNER_TEMP/aftershock-mcp.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          if ! curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8768/healthz; then
+            cat "$RUNNER_TEMP/aftershock-mcp.log"
+            exit 1
+          fi
+          python examples/seed_mcp_check.py http://127.0.0.1:8768/mcp --output "$RUNNER_TEMP/seed-mcp-evidence.json"

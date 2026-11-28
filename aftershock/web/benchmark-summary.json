@@ -1,0 +1,55 @@
+{
+  "groups": [
+    {
+      "label": "AFTERSHOCK",
+      "correct": 30,
+      "runs": 30,
+      "retained": 60,
+      "possible": 60,
+      "median_contain_ms": 22.6947,
+      "p95_contain_ms": 69.1971,
+      "median_detect_ms": 22.6947,
+      "stale_rejected": 9,
+      "missed_affected_actions": 0,
+      "extra_affected_actions": 0,
+      "independent_pauses": 0,
+      "unchanged_outcomes": 21
+    },
+    {
+      "label": "Stop source only",
+      "correct": 3,
+      "runs": 30,
+      "retained": 60,
+      "possible": 60,
+      "median_contain_ms": null,
+      "p95_contain_ms": null,
+      "median_detect_ms": 23.3852,
+      "stale_rejected": 0,
+      "missed_affected_actions": 0,
+      "extra_affected_actions": 0,
+      "independent_pauses": 0,
+      "unchanged_outcomes": 0
+    },
+    {
+      "label": "Restore snapshot",
+      "correct": 30,
+      "runs": 30,
+      "retained": 0,
+      "possible": 60,
+      "median_contain_ms": 74.5193,
+      "p95_contain_ms": 117.2061,
+      "median_detect_ms": 20.795650000000002,
+      "stale_rejected": 0,
+      "missed_affected_actions": 0,
+      "extra_affected_actions": 0,
+      "independent_pauses": 0,
+      "unchanged_outcomes": 0
+    }
+  ],
+  "clean_runs": 60,
+  "clean_alerts": 0,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.7",
+  "sqlite": "3.45.3",
+  "timing_scope": "Local deterministic workers with standard and compact text fixtures. Two or three cases per run. No OCR or browser latency."
+}

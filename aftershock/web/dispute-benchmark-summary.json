@@ -1,0 +1,24 @@
+{
+  "cases": 300,
+  "exhaustive_cases": 196,
+  "safe_opportunities": 117,
+  "strategies": {
+    "pool_hold": {
+      "safe_progress": 0,
+      "unsafe": 0
+    },
+    "single_branch": {
+      "safe_progress": 117,
+      "unsafe": 115
+    },
+    "counterfactual": {
+      "safe_progress": 117,
+      "unsafe": 0
+    }
+  },
+  "plan_check_ms": {
+    "median": 0.057999999999999996,
+    "p95": 0.1308
+  },
+  "scope": "Synthetic bounded policy replay. Timing excludes OCR, browser, analysis snapshot, and commit."
+}

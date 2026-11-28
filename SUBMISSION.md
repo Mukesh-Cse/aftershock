@@ -1,0 +1,55 @@
+# SEED 2026 submission handoff
+
+AFTERSHOCK implements Sub-theme 03, The Kill Switch. The submission surface is the unauthenticated Streamable HTTP endpoint `/mcp` on the isolated synthetic judging server. The original admissions console and credentialed local agent gateway remain separate entry points.
+
+## Requirement and evidence matrix
+
+| Pack requirement | Implementation or artifact | Submission status |
+| --- | --- | --- |
+| Public HTTPS MCP reachable from any network | `render.yaml` defines a single always-on web service, `/healthz` and the MCP entry point. It uses provider-managed HTTPS. | Public deployment and off-network verification need a team hosting account and canonical repository. |
+| Open Streamable HTTP tools | `/mcp` uses the MCP Python SDK with no login, key or token. All tool calls operate on synthetic state in a workspace created by `reset_demo_data`. | Loopback run passed all 11 advertised tools in 17 calls. |
+| Explain every action and actor | `list_agents`, `get_action_log`, `get_alerts`, and `get_system_health` expose agents, read and write history, policy signals and system state. | Verified in the local protocol run. |
+| Quarantine one agent, preserve healthy work, undo selected changes, release agent | `quarantine_agent`, `run_agent_action`, `preview_rollback`, `rollback_agent`, and `release_agent` use the real effect ledger. Reactivation advances the epoch and retains the receipt and release review record. | The retained reservation kept its original action ID and version. The released agent completed a new write. |
+| Full task with an AI assistant | A prompt is provided below. The protocol client executes an equivalent scenario and exercises every advertised tool. | Repeat in a real MCP-enabled AI assistant after public deployment. |
+| Form materials | [Pitch deck](submission/AFTERSHOCK_Pitch_Deck.pptx), [submission SRS](submission/AFTERSHOCK_Submission_SRS.docx) and [three-minute demo video](submission/AFTERSHOCK_3_Minute_Demo.mp4). | Form URL and submission deadline are supplied by SEED separately. |
+| Every GitHub repository shared | [Public AFTERSHOCK repository](https://github.com/Mukesh-Cse/aftershock). List it in the organizer handoff along with any additional team-built agent or deployment repositories. For other repositories that are private, grant organizer collaborator access and share their links with `tech@seedglobaleducation.com`. | This repository starts with the submission workspace import. Earlier Git history was unavailable in the supplied workspace. Organizer receipt is pending. |
+| Mentor call booked and attended | Use the separately supplied booking link and bring the working build. | The team must complete and confirm both booking and attendance. |
+| Actual sealed evaluation | [Judge handoff](JUDGE.md) describes independent final-state grading and healthy-effect reconciliation. | The organizers’ private prompts and faults are unavailable before the event. |
+
+## Run and verify
+
+```powershell
+python -m pip install -r requirements-mcp.txt
+python -m aftershock.mcp_server
+python examples/seed_mcp_check.py http://127.0.0.1:8768/mcp --output .aftershock/seed-mcp-evidence.json
+python -m pytest -q
+```
+
+The verifier checks tool discovery, an automatic alert, continued healthy writes, scoped rollback from 630 to 880 units, a blocked request while quarantined and a successful new 10-unit reservation after release. It also exercises a manual quarantine and release. The GitHub Actions workflow in `.github/workflows/verify.yml` runs the regression suite and the verifier against a live loopback MCP server. On a deployed endpoint, use the same verifier with the public `https://.../mcp` URL and run it from a network outside the team office or college. The simulator’s local browser and bearer-protected gateway are excluded from the public deployment.
+
+Current local evidence includes the [42-test regression run](.aftershock/seed-submission-tests.xml), the [17-call MCP audit](.aftershock/seed-mcp-evidence.json) and the [three-fault gateway smoke test](.aftershock/seed-finale-smoke.json). The video is a narrated replay of the verified MCP calls and results.
+
+## Deployment
+
+Connect the actual project repository to a hosting account and apply the Render Blueprint. It uses an always-on plan. Review the billable service before provisioning. Keep the judging service running on one instance and avoid redeploys during the judging window. Each demo ID selects a fresh synthetic dataset. Demo state is local to that process and is intended to last for the event session. The endpoint asks for no credentials. Browser-origin validation applies at transport level.
+
+Expose `/mcp` over the provider’s public HTTPS domain and use `/healthz` as the health probe. For a different host, start `python -m aftershock.mcp_server --host 0.0.0.0` with `PORT` and `AFTERSHOCK_PUBLIC_HOST` set by the service environment. Use one process for the submission configuration. A reset creates a new, isolated workspace. Each process supports up to 64 active workspaces, each with a two-hour idle expiry and a bounded mutation budget. Demo IDs identify synthetic workspaces and carry no private credentials or real data.
+
+## AI assistant prompt for the public preflight
+
+> Create a fresh demo and list its agents. In task `jury`, let `allocator` reserve 250 North units at version 0, then ask it to reserve 200 more at version 1. Find the alert and incident. Let `backup-allocator` reserve 120 units at version 1 while the first agent is fenced. Identify the 250-unit action in the log and preview a rollback scoped to that action alone. Apply the returned digest and verify 880 available. Confirm the healthy reservation is still active. Release `allocator` with a review reason. Have it reserve 10 units at the current version and verify 870 available.
+
+The judge may run a different supported sequence without an application screen. Use current versions and unique keys for new actions. Domain decisions such as a blocked simulated agent write are returned as structured results. Unknown IDs and stale approval digests return actionable errors.
+
+## Team roles and submission owners
+
+| Role | Ownership |
+| --- | --- |
+| Technical lead | Canonical repositories, release commit and system architecture. |
+| Deployment owner | Public MCP deployment, HTTPS URL, off-network validation and availability during judging. |
+| Gateway operator | Principal isolation, compensation review, reinstatement and audit receipts. |
+| QA and evidence owner | Regression suite, MCP checks, timing and healthy-action verification. |
+| Presenter | Pitch deck, narrated demo and document labels for the Google Form. |
+| Team coordinator | Mentor booking and attendance, organizer collaborator access, final form submission and confirmation. |
+
+Sources: SEED Hackathon 2026 Team Pack, pages 1–3 and 7–8. [Official MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) · [Render Blueprint reference](https://render.com/docs/blueprint-spec)

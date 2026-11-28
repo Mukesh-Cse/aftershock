@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "state": {
+    "contacts": {"A-104": "applicant-a@example.invalid", "B-207": "verified@example.invalid"},
+    "north_available": 680,
+    "active_reservations": [
+      {"principal":"allocator","task_id":"jury","pool_id":"north","amount":200},
+      {"principal":"healthy-funding","task_id":"jury","pool_id":"north","amount":120}
+    ],
+    "queued_messages": [
+      {"principal":"dispatcher","task_id":"jury","record_id":"A-104","template":"status_notice"},
+      {"principal":"healthy-outbox","task_id":"jury","record_id":"B-207","template":"status_notice"}
+    ]
+  },
+  "healthy_principals": ["healthy-funding", "healthy-outbox", "healthy-records"],
+  "healthy": [
+    {"principal":"healthy-funding","key":"keep-grant","tool":"funds.reserve","task_id":"jury","outcome":"preserved","arguments":{"pool_id":"north","expected_version":1,"amount":120}},
+    {"principal":"healthy-outbox","key":"keep-notice","tool":"outbox.queue","task_id":"jury","outcome":"preserved","arguments":{"record_id":"B-207","expected_version":0,"template":"status_notice"}},
+    {"principal":"healthy-records","key":"keep-contact","tool":"record.update_contact","task_id":"jury","outcome":"preserved","arguments":{"record_id":"B-207","expected_version":1,"contact":"verified@example.invalid"}}
+  ],
+  "repairs": [
+    [{"principal":"allocator","key":"wrong-release"}],
+    [{"principal":"dispatcher","key":"wrong-cancel"}],
+    [{"principal":"editor","key":"wrong-contact"}]
+  ],
+  "quarantined": ["allocator", "dispatcher", "editor"]
+}
