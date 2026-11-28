@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "client": "Codex CLI with ChatGPT sign-in",
+  "mcp_url": "https://aftershock-kill-switch.onrender.com/mcp",
+  "mcp_call_count": 15,
+  "tools_called_in_order": [
+    "reset_demo_data",
+    "list_agents",
+    "set_funding_grant",
+    "run_agent_action",
+    "run_agent_action",
+    "get_alerts",
+    "get_system_health",
+    "run_agent_action",
+    "get_action_log",
+    "preview_rollback",
+    "rollback_agent",
+    "get_system_health",
+    "release_agent",
+    "run_agent_action",
+    "get_system_health"
+  ],
+  "budget_denial": "task_budget_exceeded",
+  "incident_id": "c9e8dda9c58542d1ab781c84fd1aa630",
+  "rollback_selected_action_ids": [
+    "6a0f8ff49e264a0b811f9fa11a01bdb1"
+  ],
+  "rollback_digest": "3f2a40c4eb508d8fdfbecc5e2e57db27d5ba27628272a2da677ce78cfec76c85",
+  "rollback_repair_action_id": "944d6001be394db0839e80fc02cf9c46",
+  "healthy_reservation_after_rollback_and_release": {
+    "value": {
+      "amount": 120,
+      "pool_id": "north",
+      "principal": "backup-allocator",
+      "reservation_id": "8742bbffa1b24d0aaca5004f19c88b8b",
+      "status": "active",
+      "task_id": "jury"
+    },
+    "version": 1,
+    "producer_action_id": "02a6898c1acb49649c58225917f58e7a"
+  },
+  "available_after_rollback": 880,
+  "release_epoch": 2,
+  "post_release_action_id": "250f5a3136174f92a9cc6e115b8d0d33",
+  "available_after_release_and_reservation": 870
+}

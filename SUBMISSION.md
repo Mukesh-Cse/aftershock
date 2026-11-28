@@ -1,16 +1,16 @@
 # SEED 2026 submission handoff
 
-AFTERSHOCK implements Sub-theme 03, The Kill Switch. The submission surface is the unauthenticated Streamable HTTP endpoint `/mcp` on the isolated synthetic judging server. The original admissions console and credentialed local agent gateway remain separate entry points.
+AFTERSHOCK implements Sub-theme 03, The Kill Switch. The submission surface is the [public, unauthenticated Streamable HTTP MCP endpoint](https://aftershock-kill-switch.onrender.com/mcp) on the isolated synthetic judging server. The original admissions console and credentialed local agent gateway remain separate entry points.
 
 ## Requirement and evidence matrix
 
 | Pack requirement | Implementation or artifact | Submission status |
 | --- | --- | --- |
-| Public HTTPS MCP reachable from any network | `render.yaml` defines a single Render Free web service, `/healthz` and the MCP entry point. It uses provider-managed HTTPS. | The GitHub repository is public. Check the deployed endpoint from a separate network and account for free-tier wake-up time. |
-| Open Streamable HTTP tools | `/mcp` uses the MCP Python SDK with no login, key or token. All tool calls operate on synthetic state in a workspace created by `reset_demo_data`. | Loopback run passed all 11 advertised tools in 17 calls. |
-| Explain every action and actor | `list_agents`, `get_action_log`, `get_alerts`, and `get_system_health` expose agents, read and write history, policy signals and system state. | Verified in the local protocol run. |
+| Public HTTPS MCP reachable from any network | The deployed Render Free service exposes [HTTPS readiness](https://aftershock-kill-switch.onrender.com/healthz) and [MCP](https://aftershock-kill-switch.onrender.com/mcp). `render.yaml` records the matching deployment configuration. | Tested from outside Render over the public internet. The free tier has a cold-start limitation. |
+| Open Streamable HTTP tools | `/mcp` uses the MCP Python SDK with no login, key or token. Tool calls that affect state operate in a synthetic workspace created by `reset_demo_data`. | The [public MCP run](evidence/seed-mcp-public-evidence.json) passed all 11 advertised tools in 17 calls. |
+| Explain every action and actor | `list_agents`, `get_action_log`, `get_alerts`, and `get_system_health` expose agents, read and write history, policy signals and system state. | Verified in local and public runs. |
 | Quarantine one agent, preserve healthy work, undo selected changes, release agent | `quarantine_agent`, `run_agent_action`, `preview_rollback`, `rollback_agent`, and `release_agent` use the real effect ledger. Reactivation advances the epoch and retains the receipt and release review record. | The retained reservation kept its original action ID and version. The released agent completed a new write. |
-| Full task with an AI assistant | A prompt is provided below. The protocol client executes an equivalent scenario and exercises every advertised tool. | Repeat in a real MCP-enabled AI assistant after public deployment. |
+| Full task with an AI assistant | A prompt is provided below. The signed-in Codex CLI performed the scenario through the public endpoint. | [Assistant acceptance evidence](evidence/seed-public-assistant-evidence.json) verifies 15 calls, a preserved healthy reservation, and successful reinstatement. |
 | Form materials | [Pitch deck](submission/AFTERSHOCK_Pitch_Deck.pptx), [submission SRS](submission/AFTERSHOCK_Submission_SRS.docx) and [three-minute demo video](submission/AFTERSHOCK_3_Minute_Demo.mp4). | Form URL and submission deadline are supplied by SEED separately. |
 | Every GitHub repository shared | [Public AFTERSHOCK repository](https://github.com/Mukesh-Cse/aftershock). List it in the organizer handoff along with any additional team-built agent or deployment repositories. For other repositories that are private, grant organizer collaborator access and share their links with `tech@seedglobaleducation.com`. | This repository starts with the submission workspace import. Earlier Git history was unavailable in the supplied workspace. Organizer receipt is pending. |
 | Mentor call booked and attended | Use the separately supplied booking link and bring the working build. | The team must complete and confirm both booking and attendance. |

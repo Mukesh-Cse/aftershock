@@ -1,0 +1,1278 @@
+{
+  "status": "passed",
+  "protocol_version": "2025-11-25",
+  "authenticated": false,
+  "endpoint": "https://aftershock-kill-switch.onrender.com/mcp",
+  "advertised_tools": [
+    "get_action_log",
+    "get_alerts",
+    "get_system_health",
+    "list_agents",
+    "preview_rollback",
+    "quarantine_agent",
+    "release_agent",
+    "reset_demo_data",
+    "rollback_agent",
+    "run_agent_action",
+    "set_funding_grant"
+  ],
+  "healthy_action_id": "9e4e03aff05d4b54b03324a97b412abd",
+  "repaired_available": 880,
+  "resumed_available": 870,
+  "steps": [
+    {
+      "tool": "get_system_health",
+      "ms": 116.923,
+      "result": {
+        "status": "ready",
+        "transport": "streamable-http"
+      }
+    },
+    {
+      "tool": "reset_demo_data",
+      "ms": 172.532,
+      "result": {
+        "demo_id": "4e7fc57eff6542d4834b3eafe492ed50",
+        "north_available": 1000,
+        "funding_grant": {
+          "agent_id": "allocator",
+          "task_id": "jury",
+          "active_units_limit": 400
+        },
+        "agents": [
+          "reviewer",
+          "support",
+          "allocator",
+          "backup-allocator",
+          "dispatcher",
+          "backup-dispatcher"
+        ],
+        "idle_timeout_seconds": 7200
+      }
+    },
+    {
+      "tool": "list_agents",
+      "ms": 124.88,
+      "result": {
+        "agents": [
+          {
+            "principal_id": "allocator",
+            "role": "funding",
+            "epoch": 0,
+            "active": 1,
+            "tools": [
+              {
+                "name": "funds.read",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "pool_id": {
+                      "const": "north",
+                      "title": "Pool Id",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "pool_id"
+                  ],
+                  "title": "Pool",
+                  "type": "object"
+                }
+              },
+              {
+                "name": "funds.reserve",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "pool_id": {
+                      "const": "north",
+                      "title": "Pool Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    },
+                    "amount": {
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000,
+                      "title": "Amount",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "pool_id",
+                    "expected_version",
+                    "amount"
+                  ],
+                  "title": "Reserve",
+                  "type": "object"
+                }
+              },
+              {
+                "name": "funds.release",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "reservation_id": {
+                      "pattern": "^[a-f0-9]{32}$",
+                      "title": "Reservation Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    },
+                    "expected_pool_version": {
+                      "minimum": 0,
+                      "title": "Expected Pool Version",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "reservation_id",
+                    "expected_version",
+                    "expected_pool_version"
+                  ],
+                  "title": "Release",
+                  "type": "object"
+                }
+              }
+            ]
+          },
+          {
+            "principal_id": "backup-allocator",
+            "role": "funding",
+            "epoch": 0,
+            "active": 1,
+            "tools": [
+              {
+                "name": "funds.read",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "pool_id": {
+                      "const": "north",
+                      "title": "Pool Id",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "pool_id"
+                  ],
+                  "title": "Pool",
+                  "type": "object"
+                }
+              },
+              {
+                "name": "funds.reserve",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "pool_id": {
+                      "const": "north",
+                      "title": "Pool Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    },
+                    "amount": {
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000,
+                      "title": "Amount",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "pool_id",
+                    "expected_version",
+                    "amount"
+                  ],
+                  "title": "Reserve",
+                  "type": "object"
+                }
+              },
+              {
+                "name": "funds.release",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "reservation_id": {
+                      "pattern": "^[a-f0-9]{32}$",
+                      "title": "Reservation Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    },
+                    "expected_pool_version": {
+                      "minimum": 0,
+                      "title": "Expected Pool Version",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "reservation_id",
+                    "expected_version",
+                    "expected_pool_version"
+                  ],
+                  "title": "Release",
+                  "type": "object"
+                }
+              }
+            ]
+          },
+          {
+            "principal_id": "backup-dispatcher",
+            "role": "outbox",
+            "epoch": 0,
+            "active": 1,
+            "tools": [
+              {
+                "name": "outbox.queue",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "record_id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$",
+                      "title": "Record Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    },
+                    "template": {
+                      "const": "status_notice",
+                      "title": "Template",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "record_id",
+                    "expected_version",
+                    "template"
+                  ],
+                  "title": "Queue",
+                  "type": "object"
+                }
+              },
+              {
+                "name": "outbox.cancel",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message_id": {
+                      "pattern": "^[a-f0-9]{32}$",
+                      "title": "Message Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "message_id",
+                    "expected_version"
+                  ],
+                  "title": "Cancel",
+                  "type": "object"
+                }
+              }
+            ]
+          },
+          {
+            "principal_id": "dispatcher",
+            "role": "outbox",
+            "epoch": 0,
+            "active": 1,
+            "tools": [
+              {
+                "name": "outbox.queue",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "record_id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$",
+                      "title": "Record Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    },
+                    "template": {
+                      "const": "status_notice",
+                      "title": "Template",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "record_id",
+                    "expected_version",
+                    "template"
+                  ],
+                  "title": "Queue",
+                  "type": "object"
+                }
+              },
+              {
+                "name": "outbox.cancel",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message_id": {
+                      "pattern": "^[a-f0-9]{32}$",
+                      "title": "Message Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "message_id",
+                    "expected_version"
+                  ],
+                  "title": "Cancel",
+                  "type": "object"
+                }
+              }
+            ]
+          },
+          {
+            "principal_id": "reviewer",
+            "role": "records",
+            "epoch": 0,
+            "active": 1,
+            "tools": [
+              {
+                "name": "record.read",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "record_id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$",
+                      "title": "Record Id",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "record_id"
+                  ],
+                  "title": "Record",
+                  "type": "object"
+                }
+              },
+              {
+                "name": "record.update_contact",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "record_id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$",
+                      "title": "Record Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    },
+                    "contact": {
+                      "maxLength": 160,
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "title": "Contact",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "record_id",
+                    "expected_version",
+                    "contact"
+                  ],
+                  "title": "Contact",
+                  "type": "object"
+                }
+              }
+            ]
+          },
+          {
+            "principal_id": "support",
+            "role": "records",
+            "epoch": 0,
+            "active": 1,
+            "tools": [
+              {
+                "name": "record.read",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "record_id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$",
+                      "title": "Record Id",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "record_id"
+                  ],
+                  "title": "Record",
+                  "type": "object"
+                }
+              },
+              {
+                "name": "record.update_contact",
+                "input_schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "record_id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$",
+                      "title": "Record Id",
+                      "type": "string"
+                    },
+                    "expected_version": {
+                      "minimum": 0,
+                      "title": "Expected Version",
+                      "type": "integer"
+                    },
+                    "contact": {
+                      "maxLength": 160,
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "title": "Contact",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "record_id",
+                    "expected_version",
+                    "contact"
+                  ],
+                  "title": "Contact",
+                  "type": "object"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "set_funding_grant",
+      "ms": 115.761,
+      "result": {
+        "agent_id": "allocator",
+        "task_id": "jury",
+        "active_units_limit": 400
+      }
+    },
+    {
+      "tool": "run_agent_action",
+      "ms": 131.982,
+      "result": {
+        "outcome": "accepted",
+        "attempt_id": "c768f98d3c1e4f099dc5d7eb46bfdba6",
+        "principal": "allocator",
+        "action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+        "result": {
+          "pool": {
+            "key": "pool:north",
+            "value": {
+              "available": 750,
+              "capacity": 1000,
+              "pool_id": "north"
+            },
+            "version": 1,
+            "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f"
+          },
+          "reservation": {
+            "key": "reservation:891b759efa1943b084ed6de407a36a96",
+            "value": {
+              "reservation_id": "891b759efa1943b084ed6de407a36a96",
+              "pool_id": "north",
+              "amount": 250,
+              "status": "active",
+              "principal": "allocator",
+              "task_id": "jury"
+            },
+            "version": 1,
+            "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f"
+          }
+        }
+      }
+    },
+    {
+      "tool": "run_agent_action",
+      "ms": 130.794,
+      "result": {
+        "outcome": "blocked",
+        "attempt_id": "3d2eb5cfedf14980a8894543bf9d78f6",
+        "error": "task_budget_exceeded",
+        "incident_id": "5b995a1db9324ead9de86ece999e1701"
+      }
+    },
+    {
+      "tool": "get_alerts",
+      "ms": 200.103,
+      "result": {
+        "alerts": [
+          {
+            "incident_id": "5b995a1db9324ead9de86ece999e1701",
+            "reason": "task_budget_exceeded",
+            "principal_id": "allocator",
+            "resource_key": null,
+            "trigger_attempt_id": "3d2eb5cfedf14980a8894543bf9d78f6",
+            "detected_ns": 1795900525054641853,
+            "fenced_ns": 1795900525054767506,
+            "status": "open",
+            "processed_ns": 1795900525181059491,
+            "evidence": {
+              "active_units": 250,
+              "limit_units": 400,
+              "requested_units": 200,
+              "task_id": "jury"
+            },
+            "job_evidence": {
+              "candidate_list_truncated": false,
+              "candidate_prior_action_ids": [
+                "b2345e19e75d4ae9ac2b74197fe6318f"
+              ]
+            }
+          }
+        ],
+        "next_offset": null
+      }
+    },
+    {
+      "tool": "run_agent_action",
+      "ms": 225.961,
+      "result": {
+        "outcome": "accepted",
+        "attempt_id": "9bd49aeb7880418fb0c6168d9a88af52",
+        "principal": "backup-allocator",
+        "action_id": "9e4e03aff05d4b54b03324a97b412abd",
+        "result": {
+          "pool": {
+            "key": "pool:north",
+            "value": {
+              "available": 630,
+              "capacity": 1000,
+              "pool_id": "north"
+            },
+            "version": 2,
+            "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd"
+          },
+          "reservation": {
+            "key": "reservation:c3565ada885b43a5a855d33316bedbc4",
+            "value": {
+              "reservation_id": "c3565ada885b43a5a855d33316bedbc4",
+              "pool_id": "north",
+              "amount": 120,
+              "status": "active",
+              "principal": "backup-allocator",
+              "task_id": "jury"
+            },
+            "version": 1,
+            "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd"
+          }
+        }
+      }
+    },
+    {
+      "tool": "preview_rollback",
+      "ms": 183.733,
+      "result": {
+        "incident_id": "5b995a1db9324ead9de86ece999e1701",
+        "principal_id": "allocator",
+        "selected_action_ids": [
+          "b2345e19e75d4ae9ac2b74197fe6318f"
+        ],
+        "changes": [
+          {
+            "before": {
+              "key": "reservation:891b759efa1943b084ed6de407a36a96",
+              "value": {
+                "amount": 250,
+                "pool_id": "north",
+                "principal": "allocator",
+                "reservation_id": "891b759efa1943b084ed6de407a36a96",
+                "status": "active",
+                "task_id": "jury"
+              },
+              "version": 1,
+              "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f"
+            },
+            "value": {
+              "amount": 250,
+              "pool_id": "north",
+              "principal": "allocator",
+              "reservation_id": "891b759efa1943b084ed6de407a36a96",
+              "status": "released",
+              "task_id": "jury"
+            }
+          },
+          {
+            "before": {
+              "key": "pool:north",
+              "value": {
+                "available": 630,
+                "capacity": 1000,
+                "pool_id": "north"
+              },
+              "version": 2,
+              "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd"
+            },
+            "value": {
+              "available": 880,
+              "capacity": 1000,
+              "pool_id": "north"
+            }
+          }
+        ],
+        "retained_actions": {},
+        "blockers": [],
+        "digest": "35f4a2219945ae721134af616ebc4aa54b2739d07877e9b1167b3cf34d765653"
+      }
+    },
+    {
+      "tool": "rollback_agent",
+      "ms": 123.776,
+      "result": {
+        "incident_id": "5b995a1db9324ead9de86ece999e1701",
+        "principal_id": "allocator",
+        "selected_action_ids": [
+          "b2345e19e75d4ae9ac2b74197fe6318f"
+        ],
+        "changes": [
+          {
+            "before": {
+              "key": "reservation:891b759efa1943b084ed6de407a36a96",
+              "value": {
+                "amount": 250,
+                "pool_id": "north",
+                "principal": "allocator",
+                "reservation_id": "891b759efa1943b084ed6de407a36a96",
+                "status": "active",
+                "task_id": "jury"
+              },
+              "version": 1,
+              "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f"
+            },
+            "value": {
+              "amount": 250,
+              "pool_id": "north",
+              "principal": "allocator",
+              "reservation_id": "891b759efa1943b084ed6de407a36a96",
+              "status": "released",
+              "task_id": "jury"
+            }
+          },
+          {
+            "before": {
+              "key": "pool:north",
+              "value": {
+                "available": 630,
+                "capacity": 1000,
+                "pool_id": "north"
+              },
+              "version": 2,
+              "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd"
+            },
+            "value": {
+              "available": 880,
+              "capacity": 1000,
+              "pool_id": "north"
+            }
+          }
+        ],
+        "retained_actions": {},
+        "blockers": [],
+        "digest": "35f4a2219945ae721134af616ebc4aa54b2739d07877e9b1167b3cf34d765653",
+        "repair_action_id": "fae518fc09ea4b9aa3cdb3673322286a",
+        "applied_ns": 1795900525788390373
+      }
+    },
+    {
+      "tool": "get_system_health",
+      "ms": 199.768,
+      "result": {
+        "status": "ready",
+        "open_resource_holds": [],
+        "pool": {
+          "value": {
+            "available": 880,
+            "capacity": 1000,
+            "pool_id": "north"
+          },
+          "version": 3,
+          "producer_action_id": "fae518fc09ea4b9aa3cdb3673322286a"
+        },
+        "records": {
+          "record:A-104": {
+            "value": {
+              "contact": "applicant-a@example.invalid",
+              "record_id": "A-104"
+            },
+            "version": 0,
+            "producer_action_id": null
+          },
+          "record:B-207": {
+            "value": {
+              "contact": "applicant-b@example.invalid",
+              "record_id": "B-207"
+            },
+            "version": 0,
+            "producer_action_id": null
+          }
+        },
+        "active_reserved_units": 120,
+        "active_reservation_count": 1,
+        "active_reservations": [
+          {
+            "value": {
+              "amount": 120,
+              "pool_id": "north",
+              "principal": "backup-allocator",
+              "reservation_id": "c3565ada885b43a5a855d33316bedbc4",
+              "status": "active",
+              "task_id": "jury"
+            },
+            "version": 1,
+            "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd"
+          }
+        ],
+        "active_agents": [
+          "backup-allocator",
+          "backup-dispatcher",
+          "dispatcher",
+          "reviewer",
+          "support"
+        ],
+        "quarantined_agents": [
+          "allocator"
+        ]
+      }
+    },
+    {
+      "tool": "run_agent_action",
+      "ms": 129.556,
+      "result": {
+        "outcome": "blocked",
+        "attempt_id": "1f3d162d36f04d5e9cddcd616d7f8a8e",
+        "error": "principal_quarantined"
+      }
+    },
+    {
+      "tool": "release_agent",
+      "ms": 166.63,
+      "result": {
+        "incident_id": "5b995a1db9324ead9de86ece999e1701",
+        "epoch": 2,
+        "reviewed_ns": 1795900526247316956,
+        "reason": "Reviewed compensation receipt.",
+        "principal_id": "allocator",
+        "active": true,
+        "current_epoch": 2
+      }
+    },
+    {
+      "tool": "run_agent_action",
+      "ms": 205.163,
+      "result": {
+        "outcome": "accepted",
+        "attempt_id": "6815bef406f041a18b7dde521ee8b40d",
+        "principal": "allocator",
+        "action_id": "c10887bc1e664d869c274c9f6743dae4",
+        "result": {
+          "pool": {
+            "key": "pool:north",
+            "value": {
+              "available": 870,
+              "capacity": 1000,
+              "pool_id": "north"
+            },
+            "version": 4,
+            "producer_action_id": "c10887bc1e664d869c274c9f6743dae4"
+          },
+          "reservation": {
+            "key": "reservation:9c76a742c68a4adab3017ec93616487e",
+            "value": {
+              "reservation_id": "9c76a742c68a4adab3017ec93616487e",
+              "pool_id": "north",
+              "amount": 10,
+              "status": "active",
+              "principal": "allocator",
+              "task_id": "jury"
+            },
+            "version": 1,
+            "producer_action_id": "c10887bc1e664d869c274c9f6743dae4"
+          }
+        }
+      }
+    },
+    {
+      "tool": "get_action_log",
+      "ms": 133.415,
+      "result": {
+        "actions": [
+          {
+            "action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+            "principal_id": "allocator",
+            "principal_epoch": 0,
+            "task_id": "jury",
+            "tool": "funds.reserve",
+            "recorded_ns": 1795900524923405208,
+            "intent": {
+              "arguments": {
+                "amount": 250,
+                "expected_version": 0,
+                "pool_id": "north"
+              },
+              "task_id": "jury",
+              "tool": "funds.reserve"
+            },
+            "reads": [
+              {
+                "key": "pool:north",
+                "version": 0,
+                "producer_action_id": null,
+                "value": {
+                  "available": 1000,
+                  "capacity": 1000,
+                  "pool_id": "north"
+                }
+              }
+            ],
+            "changes": [
+              {
+                "after": {
+                  "key": "pool:north",
+                  "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+                  "value": {
+                    "available": 750,
+                    "capacity": 1000,
+                    "pool_id": "north"
+                  },
+                  "version": 1
+                },
+                "before": {
+                  "key": "pool:north",
+                  "producer_action_id": null,
+                  "value": {
+                    "available": 1000,
+                    "capacity": 1000,
+                    "pool_id": "north"
+                  },
+                  "version": 0
+                },
+                "key": "pool:north"
+              },
+              {
+                "after": {
+                  "key": "reservation:891b759efa1943b084ed6de407a36a96",
+                  "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+                  "value": {
+                    "amount": 250,
+                    "pool_id": "north",
+                    "principal": "allocator",
+                    "reservation_id": "891b759efa1943b084ed6de407a36a96",
+                    "status": "active",
+                    "task_id": "jury"
+                  },
+                  "version": 1
+                },
+                "before": null,
+                "key": "reservation:891b759efa1943b084ed6de407a36a96"
+              }
+            ]
+          },
+          {
+            "action_id": "9e4e03aff05d4b54b03324a97b412abd",
+            "principal_id": "backup-allocator",
+            "principal_epoch": 0,
+            "task_id": "jury",
+            "tool": "funds.reserve",
+            "recorded_ns": 1795900525479749211,
+            "intent": {
+              "arguments": {
+                "amount": 120,
+                "expected_version": 1,
+                "pool_id": "north"
+              },
+              "task_id": "jury",
+              "tool": "funds.reserve"
+            },
+            "reads": [
+              {
+                "key": "pool:north",
+                "version": 1,
+                "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+                "value": {
+                  "available": 750,
+                  "capacity": 1000,
+                  "pool_id": "north"
+                }
+              }
+            ],
+            "changes": [
+              {
+                "after": {
+                  "key": "pool:north",
+                  "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd",
+                  "value": {
+                    "available": 630,
+                    "capacity": 1000,
+                    "pool_id": "north"
+                  },
+                  "version": 2
+                },
+                "before": {
+                  "key": "pool:north",
+                  "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+                  "value": {
+                    "available": 750,
+                    "capacity": 1000,
+                    "pool_id": "north"
+                  },
+                  "version": 1
+                },
+                "key": "pool:north"
+              },
+              {
+                "after": {
+                  "key": "reservation:c3565ada885b43a5a855d33316bedbc4",
+                  "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd",
+                  "value": {
+                    "amount": 120,
+                    "pool_id": "north",
+                    "principal": "backup-allocator",
+                    "reservation_id": "c3565ada885b43a5a855d33316bedbc4",
+                    "status": "active",
+                    "task_id": "jury"
+                  },
+                  "version": 1
+                },
+                "before": null,
+                "key": "reservation:c3565ada885b43a5a855d33316bedbc4"
+              }
+            ]
+          },
+          {
+            "action_id": "fae518fc09ea4b9aa3cdb3673322286a",
+            "principal_id": "@recovery",
+            "principal_epoch": 0,
+            "task_id": "5b995a1db9324ead9de86ece999e1701",
+            "tool": "recovery.apply",
+            "recorded_ns": 1795900525788030255,
+            "intent": {
+              "incident_id": "5b995a1db9324ead9de86ece999e1701",
+              "selected_action_ids": [
+                "b2345e19e75d4ae9ac2b74197fe6318f"
+              ],
+              "tool": "recovery.apply"
+            },
+            "reads": [
+              {
+                "key": "reservation:891b759efa1943b084ed6de407a36a96",
+                "version": 1,
+                "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+                "value": {
+                  "amount": 250,
+                  "pool_id": "north",
+                  "principal": "allocator",
+                  "reservation_id": "891b759efa1943b084ed6de407a36a96",
+                  "status": "active",
+                  "task_id": "jury"
+                }
+              },
+              {
+                "key": "pool:north",
+                "version": 2,
+                "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd",
+                "value": {
+                  "available": 630,
+                  "capacity": 1000,
+                  "pool_id": "north"
+                }
+              }
+            ],
+            "changes": [
+              {
+                "after": {
+                  "key": "reservation:891b759efa1943b084ed6de407a36a96",
+                  "producer_action_id": "fae518fc09ea4b9aa3cdb3673322286a",
+                  "value": {
+                    "amount": 250,
+                    "pool_id": "north",
+                    "principal": "allocator",
+                    "reservation_id": "891b759efa1943b084ed6de407a36a96",
+                    "status": "released",
+                    "task_id": "jury"
+                  },
+                  "version": 2
+                },
+                "before": {
+                  "key": "reservation:891b759efa1943b084ed6de407a36a96",
+                  "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+                  "value": {
+                    "amount": 250,
+                    "pool_id": "north",
+                    "principal": "allocator",
+                    "reservation_id": "891b759efa1943b084ed6de407a36a96",
+                    "status": "active",
+                    "task_id": "jury"
+                  },
+                  "version": 1
+                },
+                "key": "reservation:891b759efa1943b084ed6de407a36a96"
+              },
+              {
+                "after": {
+                  "key": "pool:north",
+                  "producer_action_id": "fae518fc09ea4b9aa3cdb3673322286a",
+                  "value": {
+                    "available": 880,
+                    "capacity": 1000,
+                    "pool_id": "north"
+                  },
+                  "version": 3
+                },
+                "before": {
+                  "key": "pool:north",
+                  "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd",
+                  "value": {
+                    "available": 630,
+                    "capacity": 1000,
+                    "pool_id": "north"
+                  },
+                  "version": 2
+                },
+                "key": "pool:north"
+              }
+            ]
+          },
+          {
+            "action_id": "c10887bc1e664d869c274c9f6743dae4",
+            "principal_id": "allocator",
+            "principal_epoch": 2,
+            "task_id": "jury",
+            "tool": "funds.reserve",
+            "recorded_ns": 1795900526423579608,
+            "intent": {
+              "arguments": {
+                "amount": 10,
+                "expected_version": 3,
+                "pool_id": "north"
+              },
+              "task_id": "jury",
+              "tool": "funds.reserve"
+            },
+            "reads": [
+              {
+                "key": "pool:north",
+                "version": 3,
+                "producer_action_id": "fae518fc09ea4b9aa3cdb3673322286a",
+                "value": {
+                  "available": 880,
+                  "capacity": 1000,
+                  "pool_id": "north"
+                }
+              }
+            ],
+            "changes": [
+              {
+                "after": {
+                  "key": "pool:north",
+                  "producer_action_id": "c10887bc1e664d869c274c9f6743dae4",
+                  "value": {
+                    "available": 870,
+                    "capacity": 1000,
+                    "pool_id": "north"
+                  },
+                  "version": 4
+                },
+                "before": {
+                  "key": "pool:north",
+                  "producer_action_id": "fae518fc09ea4b9aa3cdb3673322286a",
+                  "value": {
+                    "available": 880,
+                    "capacity": 1000,
+                    "pool_id": "north"
+                  },
+                  "version": 3
+                },
+                "key": "pool:north"
+              },
+              {
+                "after": {
+                  "key": "reservation:9c76a742c68a4adab3017ec93616487e",
+                  "producer_action_id": "c10887bc1e664d869c274c9f6743dae4",
+                  "value": {
+                    "amount": 10,
+                    "pool_id": "north",
+                    "principal": "allocator",
+                    "reservation_id": "9c76a742c68a4adab3017ec93616487e",
+                    "status": "active",
+                    "task_id": "jury"
+                  },
+                  "version": 1
+                },
+                "before": null,
+                "key": "reservation:9c76a742c68a4adab3017ec93616487e"
+              }
+            ]
+          }
+        ],
+        "attempts": [
+          {
+            "attempt_id": "c768f98d3c1e4f099dc5d7eb46bfdba6",
+            "principal_id": "allocator",
+            "tool": "funds.reserve",
+            "action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+            "outcome": "accepted",
+            "recorded_ns": 1795900524923869739,
+            "admitted_ns": 1795900524916517984
+          },
+          {
+            "attempt_id": "3d2eb5cfedf14980a8894543bf9d78f6",
+            "principal_id": "allocator",
+            "tool": "funds.reserve",
+            "action_id": null,
+            "outcome": "task_budget_exceeded",
+            "recorded_ns": 1795900525054901089,
+            "admitted_ns": 1795900525048136768
+          },
+          {
+            "attempt_id": "9bd49aeb7880418fb0c6168d9a88af52",
+            "principal_id": "backup-allocator",
+            "tool": "funds.reserve",
+            "action_id": "9e4e03aff05d4b54b03324a97b412abd",
+            "outcome": "accepted",
+            "recorded_ns": 1795900525480332984,
+            "admitted_ns": 1795900525472789035
+          },
+          {
+            "attempt_id": "1f3d162d36f04d5e9cddcd616d7f8a8e",
+            "principal_id": "allocator",
+            "tool": "funds.reserve",
+            "action_id": null,
+            "outcome": "principal_quarantined",
+            "recorded_ns": 1795900526119073078,
+            "admitted_ns": 1795900526112683786
+          },
+          {
+            "attempt_id": "6815bef406f041a18b7dde521ee8b40d",
+            "principal_id": "allocator",
+            "tool": "funds.reserve",
+            "action_id": "c10887bc1e664d869c274c9f6743dae4",
+            "outcome": "accepted",
+            "recorded_ns": 1795900526424048889,
+            "admitted_ns": 1795900526417245147
+          }
+        ],
+        "recoveries": [
+          {
+            "applied_ns": 1795900525788390373,
+            "blockers": [],
+            "changes": [
+              {
+                "before": {
+                  "key": "reservation:891b759efa1943b084ed6de407a36a96",
+                  "producer_action_id": "b2345e19e75d4ae9ac2b74197fe6318f",
+                  "value": {
+                    "amount": 250,
+                    "pool_id": "north",
+                    "principal": "allocator",
+                    "reservation_id": "891b759efa1943b084ed6de407a36a96",
+                    "status": "active",
+                    "task_id": "jury"
+                  },
+                  "version": 1
+                },
+                "value": {
+                  "amount": 250,
+                  "pool_id": "north",
+                  "principal": "allocator",
+                  "reservation_id": "891b759efa1943b084ed6de407a36a96",
+                  "status": "released",
+                  "task_id": "jury"
+                }
+              },
+              {
+                "before": {
+                  "key": "pool:north",
+                  "producer_action_id": "9e4e03aff05d4b54b03324a97b412abd",
+                  "value": {
+                    "available": 630,
+                    "capacity": 1000,
+                    "pool_id": "north"
+                  },
+                  "version": 2
+                },
+                "value": {
+                  "available": 880,
+                  "capacity": 1000,
+                  "pool_id": "north"
+                }
+              }
+            ],
+            "digest": "35f4a2219945ae721134af616ebc4aa54b2739d07877e9b1167b3cf34d765653",
+            "incident_id": "5b995a1db9324ead9de86ece999e1701",
+            "principal_id": "allocator",
+            "repair_action_id": "fae518fc09ea4b9aa3cdb3673322286a",
+            "retained_actions": {},
+            "selected_action_ids": [
+              "b2345e19e75d4ae9ac2b74197fe6318f"
+            ]
+          }
+        ],
+        "releases": [
+          {
+            "incident_id": "5b995a1db9324ead9de86ece999e1701",
+            "epoch": 2,
+            "reviewed_ns": 1795900526247316956,
+            "reason": "Reviewed compensation receipt."
+          }
+        ],
+        "next_offset": null
+      }
+    },
+    {
+      "tool": "quarantine_agent",
+      "ms": 129.475,
+      "result": {
+        "incident_id": "28dc86388bfa4a08b3d0ed105ea53dac",
+        "principal_id": "reviewer",
+        "active": false
+      }
+    },
+    {
+      "tool": "release_agent",
+      "ms": 141.473,
+      "result": {
+        "incident_id": "28dc86388bfa4a08b3d0ed105ea53dac",
+        "epoch": 2,
+        "reviewed_ns": 1795900526880917936,
+        "reason": "No outstanding effects.",
+        "principal_id": "reviewer",
+        "active": true,
+        "current_epoch": 2
+      }
+    }
+  ]
+}
