@@ -1,8 +1,10 @@
 # SEED 2026 submission handoff
 
-AFTERSHOCK implements Sub-theme 03, The Kill Switch. The submission surface is the [public, unauthenticated Streamable HTTP MCP endpoint](https://aftershock-kill-switch.onrender.com/mcp) on the isolated synthetic judging server. The original admissions console and credentialed local agent gateway remain separate entry points.
+AFTERSHOCK implements Sub-theme 03, The Kill Switch. The submission surface is the [public, unauthenticated Streamable HTTP MCP endpoint](https://aftershock-kill-switch.onrender.com/mcp) on the isolated synthetic judging server. The credentialed local agent gateway remains a separate entry point.
 
 The [browser walkthrough](https://aftershock-kill-switch.onrender.com/demo) uses the live MCP tools. Mentors can step through the funding incident, inspect attribution and rollback evidence, and verify that the healthy reservation survives.
+
+The [original Incident Console](https://aftershock-kill-switch.onrender.com/console/) runs the full admissions simulator with one isolated synthetic session per browser. The hosted simulator uses deterministic text fixtures. Sessions are temporary and can reset when the free instance sleeps or restarts.
 
 ## Requirement and evidence matrix
 
@@ -27,7 +29,7 @@ python examples/seed_mcp_check.py http://127.0.0.1:8768/mcp --output .aftershock
 python -m pytest -q
 ```
 
-The verifier checks tool discovery, an automatic alert, continued healthy writes, scoped rollback from 630 to 880 units, a blocked request while quarantined and a successful new 10-unit reservation after release. It also exercises a manual quarantine and release. The GitHub Actions workflow in `.github/workflows/verify.yml` runs the regression suite and the verifier against a live loopback MCP server. On a deployed endpoint, use the same verifier with the public `https://.../mcp` URL and run it from a network outside the team office or college. The simulator’s local browser and bearer-protected gateway are excluded from the public deployment.
+The verifier checks tool discovery, an automatic alert, continued healthy writes, scoped rollback from 630 to 880 units, a blocked request while quarantined and a successful new 10-unit reservation after release. It also exercises a manual quarantine and release. The GitHub Actions workflow in `.github/workflows/verify.yml` runs the regression suite and the verifier against a live loopback MCP server. On a deployed endpoint, use the same verifier with the public `https://.../mcp` URL and run it from a network outside the team office or college. The bearer-protected gateway is excluded from the public deployment.
 
 Recorded local evidence includes the [42-test regression run](evidence/seed-submission-tests.xml), the [17-call MCP audit](evidence/seed-mcp-evidence.json), and the [three-fault gateway smoke test](evidence/seed-finale-smoke.json) with its [grading evidence](evidence/seed-finale-smoke-evidence.json). The video is a narrated replay of the verified MCP calls and results.
 

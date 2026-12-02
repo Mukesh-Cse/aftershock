@@ -201,13 +201,13 @@ function renderControls(a, b) {
   primary.onclick = () => {
     if (resetRequired) return act("reset");
     if (primaryAction) return act(primaryAction.name, primaryAction.args);
-    if (download) location.assign(scenario === "counterfactual" ? `/api/plans/${state.dispute.latest.id}/receipt` : "/api/receipt");
+    if (download) location.assign(scenario === "counterfactual" ? `./api/plans/${state.dispute.latest.id}/receipt` : "./api/receipt");
   };
   const auxiliary = el("auxiliary");
   auxiliary.replaceChildren();
   if (state.incident && !download) {
     const link = make("a", null, "Export incident receipt");
-    link.href = "/api/receipt";
+    link.href = "./api/receipt";
     auxiliary.append(link);
   }
   el("reset").disabled = busy;
@@ -264,13 +264,13 @@ function renderDispute(a) {
   }
   if (plan) {
     const link = make("a", null, "Download checked receipt");
-    link.href = `/api/plans/${plan.id}/receipt`;
+    link.href = `./api/plans/${plan.id}/receipt`;
     controls.append(link);
     {
       const prior = evidence.plans.find((item) => item.id !== plan.id && item.status === "applied");
       if (prior) {
         const priorLink = make("a", null, "Download earlier checked receipt");
-        priorLink.href = `/api/plans/${prior.id}/receipt`;
+        priorLink.href = `./api/plans/${prior.id}/receipt`;
         controls.append(priorLink);
       }
     }
@@ -383,13 +383,13 @@ async function act(name, args = {}) {
   renderDispute(state.cases["A-104"]);
   notice("Working…");
   try {
-    const disputeUrl = `/api/incidents/${state.dispute?.incident_id}`;
+    const disputeUrl = `./api/incidents/${state.dispute?.incident_id}`;
     const plan = state.dispute?.latest;
     const routes = {dispute_analyze: `${disputeUrl}/analyze`, dispute_source: `${disputeUrl}/source`, dispute_evidence: `${disputeUrl}/evidence`,
-      dispute_approve: `/api/plans/${plan?.id}/approve`};
+      dispute_approve: `./api/plans/${plan?.id}/approve`};
     const body = routes[name] ? (name === "dispute_approve" ? {digest: plan.digest} : args) :
       {command: name, incident_id: state.incident?.id, plan_id: state.plan?.id, mode: getMode(), ...args};
-    const response = await fetch(routes[name] || "/api/action", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const response = await fetch(routes[name] || "./api/action", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
     const payload = await response.json();
     if (!response.ok) throw new Error(typeof payload.detail === "string" ? payload.detail : `Action failed (${response.status}).`);
     state = payload.state;
@@ -420,7 +420,7 @@ async function act(name, args = {}) {
 
 async function loadBenchmark() {
   try {
-    const response = await fetch("/assets/benchmark-summary.json");
+    const response = await fetch("./assets/benchmark-summary.json");
     if (!response.ok) return;
     const summary = await response.json();
     const wrap = make("div", "benchmark-scroll");
@@ -438,7 +438,7 @@ async function loadBenchmark() {
       `${replay.missed_affected_actions} affected actions missed · ${replay.independent_pauses} independent pauses · ${replay.unchanged_outcomes} unchanged outcomes · `;
     const meta = make("p", "muted benchmark-meta", `${summary.clean_alerts}/${summary.clean_runs} clean runs alerted · ${quality}`);
     const csv = make("a", null, "Download raw CSV");
-    csv.href = "/assets/benchmark-runs.csv";
+    csv.href = "./assets/benchmark-runs.csv";
     csv.download = "aftershock-benchmark-runs.csv";
     meta.append(csv);
     wrap.append(table);
@@ -468,7 +468,7 @@ el("reset").onclick = () => { if (state) act("reset"); };
 
 async function load() {
   try {
-    const response = await fetch("/api/state");
+    const response = await fetch("./api/state");
     if (!response.ok) throw new Error(`Console unavailable (${response.status}).`);
     state = await response.json();
     if (state.mode === "counterfactual") {
@@ -490,7 +490,7 @@ async function refresh() {
   if (!state || busy || document.hidden) return;
   const sequence = actionSequence;
   try {
-    const response = await fetch("/api/state", { cache: "no-store" });
+    const response = await fetch("./api/state", { cache: "no-store" });
     if (!response.ok) return;
     const incoming = await response.json();
     const latest = incoming.events.at(-1);
@@ -504,14 +504,14 @@ async function refresh() {
 }
 load();
 loadBenchmark();
-fetch("/assets/dispute-benchmark-summary.json").then((response) => response.ok ? response.json() : null).then((data) => {
+fetch("./assets/dispute-benchmark-summary.json").then((response) => response.ok ? response.json() : null).then((data) => {
   if (!data) return;
   const checked = data.strategies.counterfactual;
   const baseline = data.strategies.pool_hold;
   const greedy = data.strategies.single_branch;
   const text = `Synthetic replay · ${data.cases} runs · Safe actions released ${checked.safe_progress}/${data.safe_opportunities} versus ${baseline.safe_progress}/${data.safe_opportunities} for a pool hold · Unsafe releases ${checked.unsafe}/${data.cases} versus ${greedy.unsafe}/${data.cases} for single-branch release. `;
   const link = make("a", null, "Download raw replay results");
-  link.href = "/assets/dispute-benchmark-runs.csv";
+  link.href = "./assets/dispute-benchmark-runs.csv";
   el("dispute-benchmark").replaceChildren(document.createTextNode(text), link);
 }).catch(() => {});
 setInterval(refresh, 2000);

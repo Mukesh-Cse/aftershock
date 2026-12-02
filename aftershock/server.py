@@ -66,7 +66,7 @@ class SourceChoice(BaseModel):
     source: Literal["registrar", "exam_office"]
 
 
-def create_app(database: Path, processes: bool = False, scan: bool = False) -> FastAPI:
+def create_app(database: Path, processes: bool = False, scan: bool = False, public_host: str | None = None) -> FastAPI:
     executors = {}
 
     def run_proposal(task, injected_score=None):
@@ -89,12 +89,13 @@ def create_app(database: Path, processes: bool = False, scan: bool = False) -> F
                 executor.shutdown(cancel_futures=True)
 
     app = FastAPI(title="AFTERSHOCK", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[public_host] if public_host else ["127.0.0.1", "localhost", "testserver"])
     app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 
     def require_local_origin(request: Request):
         origin = request.headers.get("origin")
-        if origin and origin != str(request.base_url).rstrip("/"):
+        expected = f"https://{public_host}" if public_host else str(request.base_url).rstrip("/")
+        if (public_host or origin) and origin != expected:
             raise HTTPException(403, "Cross-origin actions are disabled.")
 
     def current_state():

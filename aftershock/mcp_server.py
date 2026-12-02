@@ -251,6 +251,15 @@ def create_server(root, public_host=None):
     return server
 
 
+def create_service(root, public_host=None):
+    app = create_server(root, public_host).streamable_http_app()
+    if public_host:
+        from .public_console import create_public_console
+
+        app.mount('/console', create_public_console(Path(root) / 'console', public_host))
+    return app
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', default='127.0.0.1')
@@ -260,7 +269,7 @@ def main():
     args = parser.parse_args()
     if args.host not in ('127.0.0.1', 'localhost', '::1') and not args.public_host:
         parser.error('Set the public HTTPS hostname with --public-host or AFTERSHOCK_PUBLIC_HOST.')
-    uvicorn.run(create_server(args.state_dir, args.public_host).streamable_http_app(), host=args.host, port=args.port,
+    uvicorn.run(create_service(args.state_dir, args.public_host), host=args.host, port=args.port,
                 limit_concurrency=64)
 
 

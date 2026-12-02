@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from mcp.server.fastmcp.exceptions import ToolError as MCPToolError
 
 from aftershock.external_gateway import ExternalGateway
-from aftershock.mcp_server import DemoStore, create_server
+from aftershock.mcp_server import DemoStore, create_server, create_service
 
 
 def test_reviewed_release_fences_old_admission_and_keeps_receipts(tmp_path):
@@ -76,3 +76,25 @@ def test_walkthrough_serves_browser_assets_and_keeps_mcp_available(tmp_path):
             'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': 'reset_demo_data', 'arguments': {}},
         })
         assert reply.json()['result']['structuredContent']['north_available'] == 1000
+
+
+def test_public_original_console_isolates_visitors_and_checks_origin(tmp_path):
+    app = create_service(tmp_path, 'judge.example.invalid')
+    origin = 'https://judge.example.invalid'
+    with TestClient(app, base_url=origin) as first:
+        assert first.get('/console/').status_code == 200
+        assert first.get('/console/assets/app.js').status_code == 200
+        assert first.get('/console/transcripts/A-104.png').status_code == 200
+        state = first.get('/console/api/state')
+        assert state.status_code == 200 and 'Secure' in state.headers['set-cookie']
+        assert 'HttpOnly' in state.headers['set-cookie']
+        assert first.post('/console/api/action', json={'command': 'cascade'}).status_code == 403
+        response = first.post('/console/api/action', json={'command': 'cascade'}, headers={'Origin': origin})
+        assert response.status_code == 200, response.text
+        assert response.json()['state']['events'] != state.json()['events']
+        original_cookie = first.cookies['aftershock_console']
+        first.cookies.clear()
+        new_state = first.get('/console/api/state')
+        assert new_state.status_code == 200
+        assert len(new_state.json()['events']) == len(state.json()['events'])
+        assert original_cookie != first.cookies['aftershock_console']
