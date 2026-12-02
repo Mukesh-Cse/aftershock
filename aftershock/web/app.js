@@ -211,6 +211,7 @@ function renderControls(a, b) {
     auxiliary.append(link);
   }
   el("reset").disabled = busy;
+  el("scenario").disabled = busy;
 }
 
 function getMode() {
@@ -448,22 +449,14 @@ async function loadBenchmark() {
   }
 }
 
-document.querySelectorAll(".scenario").forEach((button) => {
-  button.onclick = () => {
-    if (busy || !state) return;
-    scenario = button.dataset.scenario;
-    document.querySelectorAll(".scenario").forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle("selected", selected);
-      item.setAttribute("aria-pressed", String(selected));
-    });
-    notice(state.incident?.status === "resolved" && scenario !== "denied" ? "Reset the demo to run this scenario from the start." : "");
-    render();
-  };
-});
-document.querySelectorAll(".nav a").forEach((link) => {
-  link.onclick = () => document.querySelectorAll(".nav a").forEach((item) => item.classList.toggle("active", item === link));
-});
+el("scenario").onchange = (event) => {
+  if (busy || !state) return;
+  scenario = event.target.value;
+  notice(state.incident?.status === "resolved" && scenario !== "denied" ? "Reset the demo to run this scenario from the start." : "");
+  render();
+};
+document.querySelector('.nav a[href="#evidence"]').onclick = () => { el("evidence").open = true; };
+if (location.hash === "#evidence") el("evidence").open = true;
 el("reset").onclick = () => { if (state) act("reset"); };
 
 async function load() {
@@ -471,14 +464,8 @@ async function load() {
     const response = await fetch("./api/state");
     if (!response.ok) throw new Error(`Console unavailable (${response.status}).`);
     state = await response.json();
-    if (state.mode === "counterfactual") {
-      scenario = "counterfactual";
-      document.querySelectorAll(".scenario").forEach((item) => {
-        const selected = item.dataset.scenario === scenario;
-        item.classList.toggle("selected", selected);
-        item.setAttribute("aria-pressed", String(selected));
-      });
-    }
+    if (["counterfactual", "shared"].includes(state.mode)) scenario = state.mode;
+    el("scenario").value = scenario;
     render();
   } catch (error) {
     notice(error.message, true);

@@ -3,43 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <title>AFTERSHOCK · Incident Console</title>
   <link rel="stylesheet" href="./assets/styles.css">
   <script src="./assets/app.js" defer></script>
 </head>
 <body>
-  <aside class="sidebar" aria-label="Console navigation">
-    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>AFTERSHOCK<small>INCIDENT CONSOLE</small></span></a>
-    <nav class="nav"><a href="#overview" class="active">Incident overview</a><a href="#journal">Event journal</a><a href="#evidence">Benchmark evidence</a></nav>
-    <div class="scenarios">
-      <p class="eyebrow">DEMO SCENARIOS</p>
-      <button class="scenario" data-scenario="counterfactual" aria-pressed="false"><span class="scenario-indicator"></span><span>Disputed evidence<small>Prove what can proceed</small></span></button>
-      <button class="scenario selected" data-scenario="cascade" aria-pressed="true"><span class="scenario-indicator"></span><span>Score cascade<small>Contain and repair</small></span></button>
-      <button class="scenario" data-scenario="conflict" aria-pressed="false"><span class="scenario-indicator"></span><span>Conflicting correction<small>Reject stale approval</small></span></button>
-      <button class="scenario" data-scenario="denied" aria-pressed="false"><span class="scenario-indicator"></span><span>Unauthorized write<small>Enforce tool permissions</small></span></button>
-      <button class="scenario" data-scenario="shared" aria-pressed="false"><span class="scenario-indicator"></span><span>Shared funding pool<small>Recover a missed award</small></span></button>
-      <button class="scenario" data-scenario="gate" aria-pressed="false"><span class="scenario-indicator"></span><span>Dispatch verification<small>Hold uncertain evidence</small></span></button>
-      <button class="scenario" data-scenario="delivered" aria-pressed="false"><span class="scenario-indicator"></span><span>Delivered offer<small>Record corrective action</small></span></button>
+  <header class="topbar">
+    <div class="header-content">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>AFTERSHOCK<small>Incident Console</small></span></a>
+      <nav class="nav" aria-label="Console navigation"><a href="#journal">Event journal</a><a href="#evidence">Benchmarks</a></nav>
+      <button class="subtle" id="reset" type="button" disabled>Reset demo</button>
     </div>
-    <div class="sidebar-footer"><span class="dot mint"></span> Isolated sandbox <span class="footer-separator">/</span> Synthetic data</div>
-  </aside>
+  </header>
 
-  <main id="overview">
-    <header class="topbar"><span>Admissions simulator</span><button class="subtle" id="reset" type="button">Reset demo</button></header>
-    <div class="content">
-      <p class="eyebrow kicker">THE KILL SWITCH</p>
-      <div class="heading"><div><h1 id="heading">Score cascade</h1><p id="intro">Trace a wrong score through four workers, then repair the affected application.</p></div><span class="pill" id="incident-state"><i class="dot"></i> Ready</span></div>
+  <main id="overview" class="content">
+      <div class="heading">
+        <div><p class="eyebrow kicker">Admissions simulator · Synthetic data</p><h1 id="heading">Score cascade</h1><p id="intro">Trace a wrong score through four workers, then repair the affected application.</p></div>
+        <div class="scenario-picker">
+          <label for="scenario">Demo scenario</label>
+          <select id="scenario" disabled>
+            <option value="cascade">Score cascade</option>
+            <option value="counterfactual">Disputed evidence</option>
+            <option value="conflict">Conflicting correction</option>
+            <option value="denied">Unauthorized write</option>
+            <option value="shared">Shared funding pool</option>
+            <option value="gate">Dispatch verification</option>
+            <option value="delivered">Delivered offer</option>
+          </select>
+        </div>
+      </div>
 
       <section class="metrics" aria-label="Current incident metrics">
         <article><p>Score on record</p><strong id="metric-score">—</strong><small id="metric-score-note">Verified source · 68</small></article>
-        <article><p>Affected actions</p><strong id="metric-impact">0</strong><small>Recorded dependency closure</small></article>
+        <article><p>Affected actions</p><strong id="metric-impact">0</strong><small>Actions traced to the incident</small></article>
         <article><p>Active reservation</p><strong id="metric-funds">0</strong><small>Funding units · North pool</small></article>
         <article><p>Independent case</p><strong id="metric-work">Ready</strong><small id="metric-work-note">B-207 · South pool</small></article>
       </section>
 
       <section id="dispute-panel" class="panel dispute-panel" aria-labelledby="dispute-title" hidden>
-        <div class="panel-top"><div><p class="eyebrow">NORTH POOL</p><h2 id="dispute-title">Counterfactual recovery</h2></div><span id="dispute-version" class="chip"></span></div>
+        <div class="panel-top"><h2 id="dispute-title">Counterfactual recovery</h2><span id="dispute-version" class="chip"></span></div>
         <div id="dispute-worlds" class="dispute-worlds"></div>
         <div id="dispute-effects" class="dispute-effects"></div>
         <div id="dispute-actions" class="auxiliary"></div>
@@ -49,44 +52,43 @@
       <div class="workspace">
         <div class="main-column">
           <section class="panel trace" aria-labelledby="trace-title">
-            <div class="panel-top"><div><p class="eyebrow">A-104 · NORTH POOL</p><h2 id="trace-title">Dependency trace</h2></div><div id="trace-state" class="chip">Awaiting input</div></div>
-            <p class="trace-caption">Worker outputs at the time each action committed.</p>
+            <div class="panel-top"><div><h2 id="trace-title">Dependency trace</h2><p class="panel-caption">Case A-104 · North pool</p></div><div id="trace-state" class="chip">Awaiting input</div></div>
             <div id="trace" class="trace-grid"></div>
             <div id="trace-detail" class="trace-detail"></div>
             <div class="case-note"><a href="./transcripts/A-104.png" target="_blank" rel="noopener">View source transcript</a><span id="contact-state">Contact · Original</span></div>
           </section>
           <section class="panel" id="related" aria-labelledby="related-title" hidden>
-            <div class="panel-top"><div><p class="eyebrow">RELATED WORK</p><h2 id="related-title">Applicant outcomes</h2></div></div>
+            <div class="panel-top"><h2 id="related-title">Applicant outcomes</h2></div>
             <div id="related-cases"></div>
           </section>
 
-          <section id="journal" class="panel journal" aria-labelledby="journal-title">
-            <div class="panel-top"><div><p class="eyebrow">AUDIT LOG</p><h2 id="journal-title">Event journal</h2></div><span id="event-count" class="chip">0 events</span></div>
-            <ol id="events" class="events" aria-label="Latest committed events"></ol>
-          </section>
         </div>
 
         <div class="side-column">
           <section class="panel controls" aria-labelledby="control-title">
-            <div class="panel-top"><div><p class="eyebrow">OPERATOR</p><h2 id="control-title">Demo controls</h2></div></div>
-            <ol id="steps" class="steps"></ol>
+            <div class="panel-top"><h2 id="control-title">Demo controls</h2><span class="pill" id="incident-state"><i class="dot"></i> Ready</span></div>
             <button id="primary" class="primary" type="button" disabled>Connecting</button>
             <div id="notice" class="notice" role="status" aria-live="polite"></div>
             <div id="auxiliary" class="auxiliary"></div>
+            <ol id="steps" class="steps"></ol>
           </section>
 
           <section class="panel repair" aria-labelledby="repair-title">
-            <div class="panel-top"><div><p class="eyebrow">SELECTIVE RECOVERY</p><h2 id="repair-title">Repair rehearsal</h2></div><span id="plan-state" class="chip">No plan</span></div>
+            <div class="panel-top"><h2 id="repair-title">Repair rehearsal</h2><span id="plan-state" class="chip">No plan</span></div>
             <div id="plan" class="plan-content"><p class="muted">Contain the incident to preview exact changes.</p></div>
           </section>
         </div>
       </div>
 
-      <section class="panel evidence" id="evidence" aria-labelledby="evidence-title">
-        <div class="panel-top"><div><p class="eyebrow">REPLAY COMPARISON</p><h2 id="evidence-title">Benchmark evidence</h2></div></div>
-        <div id="benchmark"><p class="muted">Run the replay benchmark to generate local results.</p></div>
+      <section id="journal" class="panel journal" aria-labelledby="journal-title">
+        <div class="panel-top"><h2 id="journal-title">Event journal</h2><span id="event-count" class="chip">0 events</span></div>
+        <ol id="events" class="events" aria-label="Latest committed events"></ol>
       </section>
-    </div>
+
+      <details class="panel evidence" id="evidence">
+        <summary>Benchmark evidence</summary>
+        <div id="benchmark"><p class="muted">Run the replay benchmark to generate local results.</p></div>
+      </details>
   </main>
 </body>
 </html>
