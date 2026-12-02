@@ -60,3 +60,19 @@ def test_demo_data_isolated_and_missing_demo_has_guidance(tmp_path):
     with pytest.raises(MCPToolError, match='reset_demo_data'):
         with store.use('missing'):
             pytest.fail('Unknown demo was accepted')
+
+
+def test_walkthrough_serves_browser_assets_and_keeps_mcp_available(tmp_path):
+    app = create_server(tmp_path).streamable_http_app()
+    with TestClient(app, base_url='http://127.0.0.1') as client:
+        page = client.get('/demo')
+        assert page.status_code == 200 and 'Start live demo' in page.text
+        assert "connect-src 'self'" in page.headers['Content-Security-Policy']
+        assert client.get('/demo/walkthrough.css').headers['Content-Type'].startswith('text/css')
+        script = client.get('/demo/walkthrough.js')
+        assert script.headers['Content-Type'].startswith('text/javascript') and "fetch('/mcp'" in script.text
+        assert client.get('/demo/app.js').status_code == 404
+        reply = client.post('/mcp', headers={'Accept': 'application/json, text/event-stream'}, json={
+            'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': 'reset_demo_data', 'arguments': {}},
+        })
+        assert reply.json()['result']['structuredContent']['north_available'] == 1000

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AFTERSHOCK · The Kill Switch walkthrough</title>
+  <link rel="stylesheet" href="/demo/walkthrough.css">
+  <script src="/demo/walkthrough.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="/demo"><span aria-hidden="true">∿</span> AFTERSHOCK</a>
+      <span class="environment">Live gateway · Synthetic data</span>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <p class="label accent">SEED 2026 / THE KILL SWITCH</p>
+      <h1>Stop one agent.<br>Keep the others working.</h1>
+      <p>Two agents share a funding pool. Follow an incident from the first bad reservation to a selective rollback and a reviewed return to service.</p>
+    </header>
+    <section class="metrics" aria-label="Live gateway state">
+      <article><h2>North pool available</h2><strong id="balance">—</strong><small id="version">Start a session to load data</small></article>
+      <article><h2>Allocator</h2><strong id="allocator">—</strong><small id="allocator-note">Subject of the incident</small></article>
+      <article><h2>Backup reservation</h2><strong id="backup">—</strong><small id="backup-note">Healthy work in the same pool</small></article>
+    </section>
+    <div class="workspace">
+      <section class="panel controls" aria-labelledby="controls-title">
+        <div class="panel-heading"><h2 id="controls-title">Walkthrough</h2><span id="progress" class="badge">Ready to start</span></div>
+        <ol id="steps">
+          <li>Record a mistaken reservation</li>
+          <li>Trigger the automatic quarantine</li>
+          <li>Keep the backup agent working</li>
+          <li>Review the rollback scope</li>
+          <li>Apply the rollback</li>
+          <li>Release and verify the allocator</li>
+        </ol>
+        <button id="advance" type="button">Start live demo</button>
+        <button id="reset" type="button" class="secondary" hidden>Start a new session</button>
+        <p id="status" role="status" aria-live="polite">Each step sends a request to the live gateway.</p>
+        <noscript>Enable JavaScript to run the walkthrough.</noscript>
+      </section>
+      <section class="panel audit" aria-labelledby="audit-title">
+        <div class="panel-heading"><h2 id="audit-title">Gateway evidence</h2><span class="badge">Session log</span></div>
+        <p id="empty">Agent attribution, the quarantine incident, and the rollback receipt will appear here as you go.</p>
+        <ol id="events" aria-label="Observed results"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

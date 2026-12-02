@@ -16,7 +16,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError as MCPToolError
 from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import Field
-from starlette.responses import JSONResponse
+from starlette.responses import FileResponse, JSONResponse
 
 from .external_gateway import ExternalGateway, encode
 from .external_tools import TOOLS
@@ -123,6 +123,23 @@ def create_server(root, public_host=None):
     @server.custom_route('/healthz', methods=['GET'])
     async def healthz(request):
         return JSONResponse({'status': 'ready', 'transport': 'streamable-http'})
+
+    demo_assets = Path(__file__).with_name('web')
+
+    @server.custom_route('/demo', methods=['GET'])
+    async def walkthrough(request):
+        return FileResponse(demo_assets / 'walkthrough.html', headers={
+            'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+            'Cache-Control': 'no-cache',
+        })
+
+    @server.custom_route('/demo/{asset}', methods=['GET'])
+    async def walkthrough_asset(request):
+        asset = request.path_params['asset']
+        media_type = {'walkthrough.css': 'text/css', 'walkthrough.js': 'text/javascript'}.get(asset)
+        if media_type is None:
+            return JSONResponse({'detail': 'Demo asset not found'}, status_code=404)
+        return FileResponse(demo_assets / asset, media_type=media_type, headers={'Cache-Control': 'no-cache'})
 
     @server.tool()
     def reset_demo_data() -> dict[str, Any]:

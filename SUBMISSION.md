@@ -2,6 +2,8 @@
 
 AFTERSHOCK implements Sub-theme 03, The Kill Switch. The submission surface is the [public, unauthenticated Streamable HTTP MCP endpoint](https://aftershock-kill-switch.onrender.com/mcp) on the isolated synthetic judging server. The original admissions console and credentialed local agent gateway remain separate entry points.
 
+The [browser walkthrough](https://aftershock-kill-switch.onrender.com/demo) uses the live MCP tools. Mentors can step through the funding incident, inspect attribution and rollback evidence, and verify that the healthy reservation survives.
+
 ## Requirement and evidence matrix
 
 | Pack requirement | Implementation or artifact | Submission status |
