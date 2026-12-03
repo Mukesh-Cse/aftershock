@@ -126,6 +126,18 @@ def create_server(root, public_host=None):
 
     demo_assets = Path(__file__).with_name('web')
 
+    if public_host:
+        @server.custom_route('/', methods=['GET'])
+        async def home(request):
+            return FileResponse(demo_assets / 'home.html', headers={
+                'Content-Security-Policy': "default-src 'none'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+                'Cache-Control': 'no-cache',
+            })
+
+        @server.custom_route('/home.css', methods=['GET'])
+        async def home_styles(request):
+            return FileResponse(demo_assets / 'home.css', media_type='text/css', headers={'Cache-Control': 'no-cache'})
+
     @server.custom_route('/demo', methods=['GET'])
     async def walkthrough(request):
         return FileResponse(demo_assets / 'walkthrough.html', headers={

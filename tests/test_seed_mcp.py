@@ -98,3 +98,15 @@ def test_public_original_console_isolates_visitors_and_checks_origin(tmp_path):
         assert new_state.status_code == 200
         assert len(new_state.json()['events']) == len(state.json()['events'])
         assert original_cookie != first.cookies['aftershock_console']
+
+
+def test_public_homepage_connects_to_demo_and_console(tmp_path):
+    app = create_service(tmp_path, 'judge.example.invalid')
+    with TestClient(app, base_url='https://judge.example.invalid') as client:
+        home = client.get('/')
+        assert home.status_code == 200 and '<title>AFTERSHOCK' in home.text
+        assert 'href="/demo"' in home.text and 'href="/console/"' in home.text
+        assert 'href="/home.css"' in home.text
+        assert client.get('/home.css').headers['Content-Type'].startswith('text/css')
+        assert client.get('/demo').status_code == client.get('/console/').status_code == 200
+        assert client.get('/healthz').json()['status'] == 'ready'

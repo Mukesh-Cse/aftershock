@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="AFTERSHOCK is a kill switch and selective recovery gateway for AI agents.">
+  <title>AFTERSHOCK · The Kill Switch for AI agents</title>
+  <link rel="stylesheet" href="/home.css">
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="/" aria-label="AFTERSHOCK home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AFTERSHOCK</a>
+      <nav aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="/console/">Incident Console</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="shell hero" aria-labelledby="page-title">
+      <div>
+        <p class="context">SEED 2026 · The Kill Switch</p>
+        <h1 id="page-title">Stop the faulty agent. <span>Keep the work that’s right.</span></h1>
+        <p class="lede">AFTERSHOCK records which agent changed what, isolates the faulty agent, and lets you undo a specific action while the other agents keep working.</p>
+        <div class="actions">
+          <a class="button primary" href="/demo">Try the live demo <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="/console/">Open the Incident Console</a>
+        </div>
+        <p class="demo-note">Synthetic data · No sign-in required</p>
+      </div>
+      <figure class="receipt">
+        <figcaption><span class="signal" aria-hidden="true"></span> Illustrative rollback</figcaption>
+        <div class="receipt-heading">
+          <h2>One shared funding pool</h2>
+          <p>Two agents made reservations. Only one needed repair.</p>
+        </div>
+        <dl>
+          <div class="receipt-row"><dt>Allocator<small>Selected for rollback</small></dt><dd class="removed">250 <span>units reversed</span></dd></div>
+          <div class="receipt-row"><dt>Backup allocator<small>Original reservation retained</small></dt><dd class="retained">120 <span>units preserved</span></dd></div>
+        </dl>
+        <div class="pool-result"><span>Available after rollback</span><strong>880 <small>units</small></strong></div>
+      </figure>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="shell">
+        <h2 id="how-title">From incident to recovery</h2>
+        <div class="flow">
+          <article><h3>Trace the action</h3><p>Look up who acted, what they changed, and which versions were involved.</p></article>
+          <article><h3>Quarantine the agent</h3><p>Block new actions from the affected agent while healthy agents continue.</p></article>
+          <article><h3>Repair and release</h3><p>Review the exact rollback scope, apply it, and release the agent once the repair checks out.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell integration" aria-labelledby="mcp-title">
+      <div><h2 id="mcp-title">Connect an MCP client</h2><p>Use the site’s <code>/mcp</code> endpoint with a Streamable HTTP client. The tools operate on isolated synthetic workspaces.</p></div>
+      <a class="button secondary" href="https://github.com/Mukesh-Cse/aftershock/blob/main/SUBMISSION.md">Connection guide <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="shell footer"><span>AFTERSHOCK · SEED 2026</span><a href="https://github.com/Mukesh-Cse/aftershock">View source on GitHub</a></footer>
+</body>
+</html>

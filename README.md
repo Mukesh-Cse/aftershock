@@ -1,5 +1,7 @@
 # AFTERSHOCK
 
+[Open the AFTERSHOCK website](https://aftershock-kill-switch.onrender.com/) to try the live walkthrough, launch the Incident Console, or find the MCP connection guide.
+
 ## Finale gateway · stages 1–8
 
 The finale gateway is a separate local API process and SQLite database. Client programs configure a URL and a principal-specific bearer token. The original admissions console remains a separate executable and data store. The external API is the only mutation surface provided for its synthetic tools.
