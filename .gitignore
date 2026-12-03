@@ -2,3 +2,5 @@ __pycache__/
 .pytest_cache/
 .venv/
 .aftershock/
+*.sqlite3
+*.sqlite3-*
