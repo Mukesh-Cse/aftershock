@@ -456,7 +456,9 @@ el("scenario").onchange = (event) => {
   render();
 };
 document.querySelector('.nav a[href="#evidence"]').onclick = () => { el("evidence").open = true; };
-if (location.hash === "#evidence") el("evidence").open = true;
+const openEvidence = () => { if (location.hash === "#evidence") el("evidence").open = true; };
+window.addEventListener("hashchange", openEvidence);
+openEvidence();
 el("console-home").hidden = !location.pathname.endsWith("/console/");
 el("reset").onclick = () => { if (state) act("reset"); };
 

@@ -41,7 +41,6 @@ h1 span { color: var(--green); }
 
 .receipt { padding: clamp(19px, 3vw, 30px); border: 1px solid #335347; border-radius: 15px; background: #19382d; color: #eef6ee; }
 .receipt figcaption { display: flex; align-items: center; gap: 8px; color: #bcdfc9; font-size: .78rem; font-weight: 670; }
-.signal { width: 7px; height: 7px; border-radius: 50%; background: #9de3b6; }
 .receipt-heading { margin-top: 22px; }
 .receipt h2 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); line-height: 1.15; }
 .receipt p { margin-top: 8px; color: #c5dcd0; font-size: .91rem; line-height: 1.48; }
@@ -58,13 +57,18 @@ h1 span { color: var(--green); }
 .pool-result small { font-size: .8rem; font-weight: 560; }
 
 .how { background: var(--paper); border-block: 1px solid var(--line); padding-block: clamp(31px, 5vw, 53px); }
-.how h2, .integration h2 { font-size: clamp(1.35rem, 3vw, 2.08rem); letter-spacing: -.033em; }
+.how h2, .judge h2 { font-size: clamp(1.35rem, 3vw, 2.08rem); letter-spacing: -.033em; }
 .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 23px; }
 .flow article { padding-top: 12px; border-top: 2px solid var(--line); }
 .flow h3 { font-size: 1rem; }
-.flow p, .integration p { margin-top: 6px; max-width: 65ch; color: var(--muted); font-size: .93rem; line-height: 1.55; }
-.integration { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 36px; }
-.integration a { flex: none; }
+.flow p, .judge p, .judge ol { margin-top: 6px; max-width: 72ch; color: var(--muted); font-size: .93rem; line-height: 1.55; }
+.paths article { display: flex; flex-direction: column; }
+.paths a { margin-top: auto; padding-top: 12px; font-size: .92rem; font-weight: 650; }
+.judge { padding-block: 36px; }
+.judge label { display: block; margin-top: 15px; font-size: .84rem; font-weight: 680; }
+.endpoint { display: block; width: min(100%, 560px); margin-block: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: .86rem; }
+.endpoint:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.judge ol { padding-left: 1.3rem; }
 .resources { background: var(--paper); border-block: 1px solid var(--line); padding-block: 28px; }
 .resources h2, .faq h2 { font-size: clamp(1.35rem, 3vw, 2.08rem); letter-spacing: -.033em; }
 .resource-links { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 0; margin: 15px 0 0; list-style: none; }
@@ -86,5 +90,4 @@ h1 span { color: var(--green); }
 @media (max-width: 500px) {
   .top-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 12px; }
   .flow { grid-template-columns: minmax(0, 1fr); gap: 15px; }
-  .integration { align-items: flex-start; flex-direction: column; }
 }

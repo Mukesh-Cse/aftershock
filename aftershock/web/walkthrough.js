@@ -77,7 +77,7 @@ const steps = [
     requireResult(effect.outcome === 'accepted', 'The initial reservation did not commit.');
     session.bad = effect.action_id;
     await refreshState();
-    log('Allocator recorded a 250-unit reservation', 'The gateway attributed the write and reduced the pool to 750.', `Action ${effect.action_id}`);
+    log('Allocator recorded a 250-unit reservation', `The gateway attributed the write. The pool now has ${session.health.pool.value.available} units available.`, `Action ${effect.action_id}`);
   }],
   ['Trigger the quarantine', async () => {
     const result = await reserve('allocator', 'over-grant', 200);

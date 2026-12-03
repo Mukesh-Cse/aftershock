@@ -13,9 +13,8 @@
     <div class="shell top-inner">
       <a class="brand" href="/" aria-label="AFTERSHOCK home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AFTERSHOCK</a>
       <nav aria-label="Main navigation">
-        <a href="#how">How it works</a>
-        <a href="/demo">Live demo</a>
-        <a href="/console/">Incident Console</a>
+        <a href="#start">Choose a demo</a>
+        <a href="#judges">Judge access</a>
         <a href="#faq">FAQs</a>
       </nav>
     </div>
@@ -24,16 +23,16 @@
     <section class="shell hero" aria-labelledby="page-title">
       <div>
         <p class="context">SEED 2026 · The Kill Switch</p>
-        <h1 id="page-title">Stop the faulty agent. <span>Keep the work that’s right.</span></h1>
-        <p class="lede">AFTERSHOCK records which agent changed what, isolates the faulty agent, and lets you undo a specific action while the other agents keep working.</p>
+        <h1 id="page-title">Contain an agent failure. <span>Preserve valid work.</span></h1>
+        <p class="lede">One bad record can cause several agents to make the wrong decision. AFTERSHOCK traces the actions that relied on it and lets an operator review a targeted repair.</p>
         <div class="actions">
-          <a class="button primary" href="/demo">Try the live demo <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="/console/">Open the Incident Console</a>
+          <a class="button primary" href="/console/">Run the admissions demo</a>
+          <a class="button secondary" href="/demo">Try the funding walkthrough</a>
         </div>
         <p class="demo-note">Synthetic data · No sign-in required</p>
       </div>
       <figure class="receipt">
-        <figcaption><span class="signal" aria-hidden="true"></span> Illustrative rollback</figcaption>
+        <figcaption>Funding walkthrough · Example result</figcaption>
         <div class="receipt-heading">
           <h2>One shared funding pool</h2>
           <p>Two agents made reservations. Only one needed repair.</p>
@@ -46,20 +45,33 @@
       </figure>
     </section>
 
-    <section class="how" id="how" aria-labelledby="how-title">
+    <section class="how" id="start" aria-labelledby="start-title">
       <div class="shell">
-        <h2 id="how-title">From incident to recovery</h2>
-        <div class="flow">
-          <article><h3>Trace the action</h3><p>Look up who acted, what they changed, and which versions were involved.</p></article>
-          <article><h3>Quarantine the agent</h3><p>Block new actions from the affected agent while healthy agents continue.</p></article>
-          <article><h3>Repair and release</h3><p>Review the exact rollback scope, apply it, and release the agent once the repair checks out.</p></article>
+        <h2 id="start-title">Choose how to evaluate AFTERSHOCK</h2>
+        <div class="flow paths">
+          <article><h3>Admissions simulator</h3><p>The scenario from the abstract. A score of 98 instead of 68 leads to a wrong eligibility decision, a 500-unit reservation, and a queued offer. Contain the case, rehearse the repair, then inspect the receipt.</p><a href="/console/">Open the Incident Console</a></article>
+          <article><h3>Guided funding walkthrough</h3><p>A step-by-step browser tour that calls the public judging gateway. See a budget alert, quarantine, continued work from a second agent, selective rollback, and release.</p><a href="/demo">Open the funding walkthrough</a></article>
+          <article><h3>MCP judge access</h3><p>Connect an MCP-enabled assistant and choose your own sequence of supported actions. The assistant can inspect the audit, stop an agent, reverse selected actions, and verify recovery.</p><a href="#judges">Get the endpoint and test steps</a></article>
         </div>
       </div>
     </section>
 
-    <section class="shell integration" aria-labelledby="mcp-title">
-      <div><h2 id="mcp-title">Connect an MCP client</h2><p>Use the site’s <code>/mcp</code> endpoint with a Streamable HTTP client. The tools operate on isolated synthetic workspaces.</p></div>
-      <a class="button secondary" href="https://github.com/Mukesh-Cse/aftershock/blob/main/SUBMISSION.md">Connection guide <span aria-hidden="true">↗</span></a>
+    <section class="shell judge" id="judges" aria-labelledby="mcp-title">
+      <h2 id="mcp-title">Connect for judging</h2>
+      <label for="mcp-endpoint">Public MCP endpoint</label>
+      <input id="mcp-endpoint" class="endpoint" type="url" readonly value="https://aftershock-kill-switch.onrender.com/mcp" aria-describedby="mcp-transport">
+      <p id="mcp-transport">Use <strong>Streamable HTTP</strong> in your MCP client. The endpoint requires no credentials.</p>
+      <ol>
+        <li>Create a fresh workspace and list the agents and their tool schemas.</li>
+        <li>Run actions, then inspect action attribution, alerts, and which agent was quarantined.</li>
+        <li>Review and apply a rollback, verify healthy work survived, then release the agent.</li>
+      </ol>
+      <p>The verified workflow uses synthetic contact records, funding reservations, and a simulated outbox. The admissions simulator runs separately. The organizers’ sealed workload has yet to be verified.</p>
+      <div class="actions">
+        <a class="button secondary" href="https://github.com/Mukesh-Cse/aftershock/blob/main/SUBMISSION.md">Connection guide</a>
+        <a class="button secondary" href="https://github.com/Mukesh-Cse/aftershock/blob/main/evidence/seed-public-assistant-evidence.json">AI assistant test evidence</a>
+        <a class="button secondary" href="/healthz">Service health</a>
+      </div>
     </section>
 
     <section class="resources" id="resources" aria-labelledby="resources-title">
@@ -76,11 +88,11 @@
 
     <section class="shell faq" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Frequently asked questions</h2>
-      <details><summary>Which demo should I start with?</summary><p>The live demo is a guided funding incident. The Incident Console offers seven scenarios and lets you explore their dependency traces, audit events, and repair plans.</p></details>
+      <details><summary>Which demo matches the abstract?</summary><p>Choose Score cascade in the Incident Console. It follows the original admissions workflow and shows how a repair can preserve both a later contact edit and an independent applicant’s progress.</p></details>
       <details><summary>What does a rollback preserve?</summary><p>The gateway previews which committed actions it can reverse and flags blockers. In the funding example, it reverses the faulty 250-unit reservation and preserves the backup agent’s original 120-unit reservation.</p></details>
       <details><summary>Can a quarantined agent return to service?</summary><p>Yes. After reviewing the repair, the operator can release the agent. The live demo verifies this by letting the released agent make a new valid reservation.</p></details>
       <details><summary>Do I need an account or real data?</summary><p>The website and public MCP tools need no account or API key. Both demos run on isolated synthetic data. A fresh session starts from the original fixtures.</p></details>
-      <details><summary>How do I connect an MCP-enabled assistant?</summary><p>Configure <code>https://aftershock-kill-switch.onrender.com/mcp</code> as a Streamable HTTP server. The connection guide above includes a sample workflow.</p></details>
+      <details><summary>Why does the MCP URL show an error in a browser?</summary><p>That URL expects MCP protocol requests. Connect it in an MCP-enabled assistant. For a standard browser, use the funding walkthrough or the service health page.</p></details>
       <details><summary>Why is the first page load sometimes slow?</summary><p>The free host can sleep after a period of inactivity. Waking it can take about a minute. Check the service status above before a live session.</p></details>
     </section>
   </main>
