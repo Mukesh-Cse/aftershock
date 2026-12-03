@@ -14,7 +14,9 @@
       <a class="brand" href="/" aria-label="AFTERSHOCK home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AFTERSHOCK</a>
       <nav aria-label="Main navigation">
         <a href="#how">How it works</a>
+        <a href="/demo">Live demo</a>
         <a href="/console/">Incident Console</a>
+        <a href="#faq">FAQs</a>
       </nav>
     </div>
   </header>
@@ -58,6 +60,28 @@
     <section class="shell integration" aria-labelledby="mcp-title">
       <div><h2 id="mcp-title">Connect an MCP client</h2><p>Use the site’s <code>/mcp</code> endpoint with a Streamable HTTP client. The tools operate on isolated synthetic workspaces.</p></div>
       <a class="button secondary" href="https://github.com/Mukesh-Cse/aftershock/blob/main/SUBMISSION.md">Connection guide <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="resources" id="resources" aria-labelledby="resources-title">
+      <div class="shell">
+        <h2 id="resources-title">Watch and explore</h2>
+        <ul class="resource-links">
+          <li><a href="https://github.com/Mukesh-Cse/aftershock/blob/main/submission/AFTERSHOCK_Website_Walkthrough.mp4">Website walkthrough video</a></li>
+          <li><a href="/console/#journal">Event journal</a></li>
+          <li><a href="/console/#evidence">Benchmarks</a></li>
+          <li><a href="/healthz">Service status</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="shell faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <details><summary>Which demo should I start with?</summary><p>The live demo is a guided funding incident. The Incident Console offers seven scenarios and lets you explore their dependency traces, audit events, and repair plans.</p></details>
+      <details><summary>What does a rollback preserve?</summary><p>The gateway previews which committed actions it can reverse and flags blockers. In the funding example, it reverses the faulty 250-unit reservation and preserves the backup agent’s original 120-unit reservation.</p></details>
+      <details><summary>Can a quarantined agent return to service?</summary><p>Yes. After reviewing the repair, the operator can release the agent. The live demo verifies this by letting the released agent make a new valid reservation.</p></details>
+      <details><summary>Do I need an account or real data?</summary><p>The website and public MCP tools need no account or API key. Both demos run on isolated synthetic data. A fresh session starts from the original fixtures.</p></details>
+      <details><summary>How do I connect an MCP-enabled assistant?</summary><p>Configure <code>https://aftershock-kill-switch.onrender.com/mcp</code> as a Streamable HTTP server. The connection guide above includes a sample workflow.</p></details>
+      <details><summary>Why is the first page load sometimes slow?</summary><p>The free host can sleep after a period of inactivity. Waking it can take about a minute. Check the service status above before a live session.</p></details>
     </section>
   </main>
   <footer class="shell footer"><span>AFTERSHOCK · SEED 2026</span><a href="https://github.com/Mukesh-Cse/aftershock">View source on GitHub</a></footer>

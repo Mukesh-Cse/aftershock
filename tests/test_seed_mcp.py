@@ -106,6 +106,8 @@ def test_public_homepage_connects_to_demo_and_console(tmp_path):
         home = client.get('/')
         assert home.status_code == 200 and '<title>AFTERSHOCK' in home.text
         assert 'href="/demo"' in home.text and 'href="/console/"' in home.text
+        assert 'href="#faq"' in home.text and '<details><summary>' in home.text
+        assert 'href="/console/#journal"' in home.text and 'href="/console/#evidence"' in home.text
         assert 'href="/home.css"' in home.text
         assert client.get('/home.css').headers['Content-Type'].startswith('text/css')
         assert client.get('/demo').status_code == client.get('/console/').status_code == 200

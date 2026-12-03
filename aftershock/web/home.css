@@ -65,6 +65,18 @@ h1 span { color: var(--green); }
 .flow p, .integration p { margin-top: 6px; max-width: 65ch; color: var(--muted); font-size: .93rem; line-height: 1.55; }
 .integration { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 36px; }
 .integration a { flex: none; }
+.resources { background: var(--paper); border-block: 1px solid var(--line); padding-block: 28px; }
+.resources h2, .faq h2 { font-size: clamp(1.35rem, 3vw, 2.08rem); letter-spacing: -.033em; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 0; margin: 15px 0 0; list-style: none; }
+.resource-links a { font-size: .92rem; font-weight: 650; }
+.faq { padding-block: 34px 40px; }
+.faq h2 { margin-bottom: 15px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 13px 0; color: var(--ink); font-weight: 650; }
+.faq details p { padding: 0 0 14px; max-width: 76ch; color: var(--muted); line-height: 1.55; }
+.faq code { overflow-wrap: anywhere; }
+.faq summary:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); padding-block: 17px; color: var(--muted); font-size: .83rem; }
 
 @media (max-width: 760px) {
