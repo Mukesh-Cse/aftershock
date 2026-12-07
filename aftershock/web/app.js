@@ -459,7 +459,8 @@ document.querySelector('.nav a[href="#evidence"]').onclick = () => { el("evidenc
 const openEvidence = () => { if (location.hash === "#evidence") el("evidence").open = true; };
 window.addEventListener("hashchange", openEvidence);
 openEvidence();
-el("console-home").hidden = !location.pathname.endsWith("/console/");
+const hostedConsole = location.pathname.endsWith("/console/");
+el("console-home").hidden = el("console-workflow").hidden = !hostedConsole;
 el("reset").onclick = () => { if (state) act("reset"); };
 
 async function load() {

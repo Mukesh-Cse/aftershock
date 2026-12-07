@@ -1,0 +1,48 @@
+<header class="shell page-intro">
+  <h1>From a bad change to a verified repair</h1>
+  <p>Follow the admissions example first, then see how the judging gateway handles a different incident involving two agents in the same funding pool.</p>
+  <nav class="section-links" aria-label="On this page"><a href="#admissions">Admissions cascade</a><a href="#funding">Funding recovery</a><a href="#scope">Where it applies</a></nav>
+</header>
+
+<section class="shell guide-section" id="admissions" aria-labelledby="admissions-title">
+  <div class="section-heading"><h2 id="admissions-title">Admissions cascade</h2><a href="/console/">Run Score cascade</a></div>
+  <p>A document worker enters 98 instead of the verified score of 68. Three downstream workers use that result. The console records which data each worker read.</p>
+  <figure class="diagram">
+    <figcaption>Dependency trace from a synthetic transcript to a queued message</figcaption>
+    <ol class="pipeline">
+      <li><strong>Document</strong><span>Reads the transcript and records the injected score of 98.</span></li>
+      <li><strong>Eligibility</strong><span>Reads the score and marks the applicant eligible.</span></li>
+      <li><strong>Scholarship</strong><span>Reads the eligibility decision and reserves 500 units.</span></li>
+      <li><strong>Messaging</strong><span>Reads the decision and reservation, then queues an offer.</span></li>
+    </ol>
+  </figure>
+  <div class="explanation-grid">
+    <article><h3>Contain the affected case</h3><p>AFTERSHOCK compares the recorded score with its verified source and traces affected actions. It pauses the affected workflow. An independent case can complete.</p></article>
+    <article><h3>Rehearse the repair</h3><p>The preview proposes correcting the score, reconsidering eligibility, releasing the reservation, and cancelling the queued offer.</p></article>
+    <article><h3>Apply and inspect the receipt</h3><p>The gateway checks that the facts relevant to the repair still match the plan. The demo shows a valid contact edit and independent work surviving the repair.</p></article>
+  </div>
+</section>
+
+<section class="shell guide-section" id="funding" aria-labelledby="funding-title">
+  <div class="section-heading"><h2 id="funding-title">Funding recovery through MCP</h2><a href="/demo">Run the funding walkthrough</a></div>
+  <p>Two agents share a pool of 1,000 units. The first reservation is the one the operator later selects for rollback. The second request triggers the budget check.</p>
+  <figure class="diagram">
+    <figcaption>Fund availability as each committed action takes effect</figcaption>
+    <ol class="pipeline funding">
+      <li><strong>750 units</strong><span>The allocator commits a 250-unit reservation. Its later 200-unit request is denied, and the budget check quarantines the agent.</span></li>
+      <li><strong>630 units</strong><span>The backup allocator reserves 120 units while the allocator remains quarantined.</span></li>
+      <li><strong>880 units</strong><span>The approved rollback reverses the selected 250-unit reservation. The backup keeps its original reservation and producing action.</span></li>
+      <li><strong>870 units</strong><span>The operator releases the allocator. A new, valid 10-unit reservation commits.</span></li>
+    </ol>
+  </figure>
+  <p>Inspect action IDs, the incident ID, the approval digest, and the repair receipt in the live gateway evidence. A digest ties the approval to the plan reviewed.</p>
+</section>
+
+<section class="shell guide-section" id="scope" aria-labelledby="scope-title">
+  <div class="section-heading"><h2 id="scope-title">Where it applies</h2><a href="/architecture">See the system architecture</a></div>
+  <div class="explanation-grid">
+    <article><h3>Shared records</h3><p>Review and reverse an incorrect contact update while accounting for later recorded edits.</p></article>
+    <article><h3>Shared allocation</h3><p>Recover a selected reservation and verify the pool balance without replacing the healthy reservation.</p></article>
+    <article><h3>Queued messages</h3><p>Recover supported simulated outbox changes. A delivered message in the admissions demo is handled through a corrective follow-up.</p></article>
+  </div>
+</section>

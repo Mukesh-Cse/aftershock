@@ -1,25 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="AFTERSHOCK is a kill switch and selective recovery gateway for AI agents.">
-  <title>AFTERSHOCK · The Kill Switch for AI agents</title>
-  <link rel="stylesheet" href="/home.css">
-</head>
-<body>
-  <header class="top">
-    <div class="shell top-inner">
-      <a class="brand" href="/" aria-label="AFTERSHOCK home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AFTERSHOCK</a>
-      <nav aria-label="Main navigation">
-        <a href="#start">Choose a demo</a>
-        <a href="#judges">Judge access</a>
-        <a href="#faq">FAQs</a>
-      </nav>
-    </div>
-  </header>
-  <main>
     <section class="shell hero" aria-labelledby="page-title">
       <div>
         <p class="context">SEED 2026 · The Kill Switch</p>
@@ -54,6 +32,11 @@
           <article><h3>MCP judge access</h3><p>Connect an MCP-enabled assistant and choose your own sequence of supported actions. The assistant can inspect the audit, stop an agent, reverse selected actions, and verify recovery.</p><a href="#judges">Get the endpoint and test steps</a></article>
         </div>
       </div>
+    </section>
+
+    <section class="shell integration paths" aria-labelledby="explore-title">
+      <div><h2 id="explore-title">Explore the project</h2><p>Follow an incident from input to recovery, then see how the gateway records and verifies each change.</p></div>
+      <div class="actions"><a class="button secondary" href="/workflow">View the workflow</a><a class="button secondary" href="/architecture">View the architecture</a><a class="button secondary" href="/docs">Read the documentation</a></div>
     </section>
 
     <section class="shell judge" id="judges" aria-labelledby="mcp-title">
@@ -95,7 +78,3 @@
       <details><summary>Why does the MCP URL show an error in a browser?</summary><p>That URL expects MCP protocol requests. Connect it in an MCP-enabled assistant. For a standard browser, use the funding walkthrough or the service health page.</p></details>
       <details><summary>Why is the first page load sometimes slow?</summary><p>The free host can sleep after a period of inactivity. Waking it can take about a minute. Check the service status above before a live session.</p></details>
     </section>
-  </main>
-  <footer class="shell footer"><span>AFTERSHOCK · SEED 2026</span><a href="https://github.com/Mukesh-Cse/aftershock">View source on GitHub</a></footer>
-</body>
-</html>

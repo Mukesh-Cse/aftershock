@@ -1,0 +1,34 @@
+<header class="shell page-intro">
+  <h1>Documentation and evidence</h1>
+  <p>Run the prototype locally, connect a judging client, or inspect the checks behind the demonstrations.</p>
+  <nav class="section-links" aria-label="On this page"><a href="#setup">Local setup</a><a href="#judge-setup">Judge setup</a><a href="#evidence">Evidence</a></nav>
+</header>
+
+<section class="shell guide-section" id="setup" aria-labelledby="setup-title">
+  <div class="section-heading"><h2 id="setup-title">Run the original console</h2><a href="https://github.com/Mukesh-Cse/aftershock#run-locally">Full setup guide</a></div>
+  <p>Use Python 3.12. Clone the repository, create and activate a virtual environment using the README, then run these commands from the repository root.</p>
+  <pre><code>python -m pip install -r requirements-mcp.txt
+python -m aftershock --fixture-text</code></pre>
+  <p>Open <code>http://127.0.0.1:8765/</code>. The fixture mode uses bundled text inputs, so it can run without OCR.</p>
+  <h3 class="subheading">Check the MCP workflow locally</h3>
+  <pre><code>python -m aftershock.mcp_server</code></pre>
+  <p>With the MCP server running, run the verifier from a second terminal.</p>
+  <pre><code>python examples/seed_mcp_check.py http://127.0.0.1:8768/mcp</code></pre>
+</section>
+
+<section class="shell guide-section" id="judge-setup" aria-labelledby="judge-setup-title">
+  <div class="section-heading"><h2 id="judge-setup-title">Connect for judging</h2><a href="/#judges">Public endpoint and checklist</a></div>
+  <p>Configure the public <code>/mcp</code> address as a Streamable HTTP server. The endpoint asks for no credentials. Use the assistant prompt in the submission handoff to exercise the supported workflow.</p>
+  <ul class="resource-links"><li><a href="https://github.com/Mukesh-Cse/aftershock/blob/main/SUBMISSION.md">Submission handoff</a></li><li><a href="https://github.com/Mukesh-Cse/aftershock/blob/main/JUDGE.md">Judge workload and oracle format</a></li><li><a href="/healthz">Service health</a></li></ul>
+</section>
+
+<section class="shell guide-section" id="evidence" aria-labelledby="evidence-title">
+  <h2 id="evidence-title">Inspect the evidence</h2>
+  <div class="explanation-grid">
+    <article><h3>Public tool verification</h3><p>The recorded client run exercised all 11 advertised tools in 17 calls.</p><a href="https://github.com/Mukesh-Cse/aftershock/blob/main/evidence/seed-mcp-public-evidence.json">Read the MCP run</a></article>
+    <article><h3>Assistant walkthrough</h3><p>The recorded assistant run verified the healthy reservation, selective rollback, and agent release.</p><a href="https://github.com/Mukesh-Cse/aftershock/blob/main/evidence/seed-public-assistant-evidence.json">Read the assistant evidence</a></article>
+    <article><h3>Synthetic finale rehearsal</h3><p>The controlled rehearsal checked three configured faults and matched acknowledged healthy operations against the audit.</p><a href="https://github.com/Mukesh-Cse/aftershock/blob/main/evidence/seed-finale-smoke.json">Read the rehearsal report</a></article>
+  </div>
+  <p class="scope-note">These checks cover the published synthetic fixtures and supported operations. The organizers’ sealed workload and real external provider effects remain unverified.</p>
+  <ul class="resource-links"><li><a href="https://github.com/Mukesh-Cse/aftershock/blob/main/docs/engineering.md">Engineering guide</a></li><li><a href="/console/#evidence">Console benchmarks</a></li><li><a href="https://github.com/Mukesh-Cse/aftershock/tree/main/submission">SRS, slides, and videos</a></li></ul>
+</section>

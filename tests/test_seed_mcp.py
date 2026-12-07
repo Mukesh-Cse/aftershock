@@ -106,7 +106,7 @@ def test_public_homepage_connects_to_demo_and_console(tmp_path):
         home = client.get('/')
         assert home.status_code == 200 and '<title>AFTERSHOCK' in home.text
         assert 'href="/demo"' in home.text and 'href="/console/"' in home.text
-        assert 'href="#faq"' in home.text and '<details><summary>' in home.text
+        assert 'href="/#faq"' in home.text and 'id="faq"' in home.text and '<details><summary>' in home.text
         assert 'id="judges"' in home.text and 'Streamable HTTP' in home.text
         assert 'id="mcp-endpoint"' in home.text and 'seed-public-assistant-evidence.json' in home.text
         assert 'href="/console/#journal"' in home.text and 'href="/console/#evidence"' in home.text
@@ -114,3 +114,19 @@ def test_public_homepage_connects_to_demo_and_console(tmp_path):
         assert client.get('/home.css').headers['Content-Type'].startswith('text/css')
         assert client.get('/demo').status_code == client.get('/console/').status_code == 200
         assert client.get('/healthz').json()['status'] == 'ready'
+
+
+@pytest.mark.parametrize(('path', 'heading'), [
+    ('/workflow', 'From a bad change to a verified repair'),
+    ('/architecture', 'System architecture'),
+    ('/docs', 'Documentation and evidence'),
+])
+def test_public_guides_render_shared_navigation(tmp_path, path, heading):
+    app = create_service(tmp_path, 'judge.example.invalid')
+    with TestClient(app, base_url='https://judge.example.invalid') as client:
+        response = client.get(path)
+        assert response.status_code == 200 and f'<h1>{heading}</h1>' in response.text
+        assert f'href="{path}" aria-current="page"' in response.text
+        assert 'href="#content"' in response.text
+        assert 'href="/home.css"' in response.text
+        assert all(f'href="{route}"' in response.text for route in ['/', '/workflow', '/architecture', '/docs', '/#judges'])

@@ -1,12 +1,12 @@
 :root {
-  color-scheme: dark;
-  --background: #10151b;
-  --panel: #171f27;
-  --edge: #2d3a43;
-  --text: #edf4f2;
-  --muted: #a4b4bc;
-  --mint: #9ce8cf;
-  --warn: #ffbaaa;
+  color-scheme: light;
+  --background: #f5f6ef;
+  --panel: #fffefa;
+  --edge: #cfdad0;
+  --text: #172a22;
+  --muted: #465e51;
+  --mint: #245c43;
+  --warn: #a33825;
   font-family: "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -41,7 +41,7 @@ ol { margin: 0 0 16px; padding-left: 1.55rem; }
 #steps li { padding: 5px 4px; color: var(--muted); }
 #steps li[aria-current] { color: var(--mint); font-weight: 700; }
 #steps li[data-done] { color: var(--text); }
-button { cursor: pointer; border: 1px solid transparent; border-radius: 6px; background: var(--mint); color: #0e2921; font: inherit; font-weight: 750; padding: 10px 14px; margin: 2px 6px 6px 0; }
+button { cursor: pointer; border: 1px solid transparent; border-radius: 6px; background: var(--mint); color: #fff; font: inherit; font-weight: 750; padding: 10px 14px; margin: 2px 6px 6px 0; }
 button:disabled { opacity: .6; cursor: default; }
 button.secondary { background: transparent; border-color: var(--edge); color: var(--text); font-weight: 600; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }

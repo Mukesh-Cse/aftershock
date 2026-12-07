@@ -4,6 +4,8 @@ AFTERSHOCK is a prototype kill switch and selective recovery gateway for AI agen
 
 **[Open the website](https://aftershock-kill-switch.onrender.com/)** · [Try the live demo](https://aftershock-kill-switch.onrender.com/demo) · [Open the Incident Console](https://aftershock-kill-switch.onrender.com/console/)
 
+[Workflow](https://aftershock-kill-switch.onrender.com/workflow) · [Architecture](https://aftershock-kill-switch.onrender.com/architecture) · [Documentation and evidence](https://aftershock-kill-switch.onrender.com/docs)
+
 ## What it does
 
 - **Trace changes.** See the agent, action, affected records, and versions in the audit history.

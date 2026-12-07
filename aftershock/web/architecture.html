@@ -1,0 +1,50 @@
+<header class="shell page-intro">
+  <h1>System architecture</h1>
+  <p>AFTERSHOCK has two execution paths. Each uses its own SQLite database and applies its own containment and recovery rules.</p>
+  <nav class="section-links" aria-label="On this page"><a href="#paths">System paths</a><a href="#decision">Action data flow</a><a href="#components">Components</a></nav>
+</header>
+
+<section class="shell guide-section" id="paths" aria-labelledby="paths-title">
+  <h2 id="paths-title">Two paths through the public host</h2>
+  <figure class="diagram">
+    <figcaption>Public judge path · Streamable HTTP</figcaption>
+    <ol class="pipeline">
+      <li><strong>Client</strong><span>Assistant or browser funding walkthrough submits a tool call.</span></li>
+      <li><strong>MCP service</strong><span>Finds the synthetic workspace and uses its provisioned agent identity.</span></li>
+      <li><strong>External gateway</strong><span>Checks policy, records effects, and processes selected repairs.</span></li>
+      <li><strong>Gateway SQLite</strong><span>Stores versioned facts, attempts, incidents, and receipts for that workspace.</span></li>
+    </ol>
+  </figure>
+  <figure class="diagram">
+    <figcaption>Admissions path · Browser JSON API</figcaption>
+    <ol class="pipeline">
+      <li><strong>Incident Console</strong><span>An operator runs a scenario, reviews a plan, or requests a receipt.</span></li>
+      <li><strong>Public console session</strong><span>A browser cookie identifies a separate synthetic session.</span></li>
+      <li><strong>Admissions workflow</strong><span>Four workers propose changes. The workflow gateway commits versioned effects and handles case containment.</span></li>
+      <li><strong>Admissions SQLite</strong><span>Stores application facts, workflow events, and repair plans independently of the judging gateway.</span></li>
+    </ol>
+  </figure>
+  <p>The standalone authenticated HTTP gateway also uses the external gateway implementation. It runs locally on port 8767 with its own database and accepts a bearer token per agent.</p>
+</section>
+
+<section class="shell guide-section" id="decision" aria-labelledby="decision-title">
+  <h2 id="decision-title">What happens to an agent request</h2>
+  <figure class="diagram">
+    <figcaption>Action and repair data flow in the external gateway</figcaption>
+    <ol class="pipeline">
+      <li><strong>Submit intent</strong><span>Provide the tool and arguments, task ID, idempotency key, and expected version where required.</span></li>
+      <li><strong>Validate and record</strong><span>Check identity, role, quarantine status, and versions. Save an attempt and, on commit, the action ID and its effects.</span></li>
+      <li><strong>Inspect the incident</strong><span>A supported policy violation can quarantine the agent. An operator can also identify and flag an attributed bad action.</span></li>
+      <li><strong>Preview and apply</strong><span>Build a plan for selected action IDs. Apply checks the approval digest and blockers, then records the compensation and receipt.</span></li>
+    </ol>
+  </figure>
+</section>
+
+<section class="shell guide-section component-list" id="components" aria-labelledby="components-title">
+  <div class="section-heading"><h2 id="components-title">Component reference</h2><a href="/docs">Setup and evidence</a></div>
+  <details><summary>MCP service and workspace store</summary><p><code>mcp_server.py</code> receives typed tool calls and maps each synthetic demo ID to a workspace. It returns structured results for agent discovery, audit, alerts, health, and recovery operations.</p></details>
+  <details><summary>Gateway and typed tool adapters</summary><p><code>external_gateway.py</code> checks credentials, permissions, and replay keys. <code>external_tools.py</code> validates inputs and executes supported contact, funding, and outbox operations. A commit links its actor and action ID to the resulting facts.</p></details>
+  <details><summary>Policy monitor and recovery planner</summary><p><code>external_monitor.py</code> checks funding rules and consistency. <code>external_recovery.py</code> uses recorded effects to build a plan with candidate changes, retained work, and blockers. The gateway applies approved changes in a transaction.</p></details>
+  <details><summary>Admissions simulator and dispute checker</summary><p><code>server.py</code> exposes console actions through FastAPI. <code>workers.py</code> produces workflow proposals, and <code>core.py</code> commits changes and checks versions. <code>dispute.py</code>, <code>counterfactual.py</code>, and <code>verify.py</code> handle bounded disputed-evidence plans and receipt verification.</p></details>
+  <details><summary>Storage and evidence</summary><p><code>storage.py</code> manages SQLite connections and transactions. The judge harness compares observed state with an expected state supplied independently. Automated tests and recorded checks provide evidence for the supported fixtures.</p></details>
+</section>
