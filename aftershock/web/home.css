@@ -113,7 +113,7 @@ h1 span { color: var(--green); }
 .component-list summary { padding-block: 12px; cursor: pointer; font-weight: 650; }
 .component-list details p { padding-bottom: 12px; max-width: 78ch; }
 .component-list code { overflow-wrap: anywhere; }
-.guide-section pre { max-width: 100%; margin-block: 12px; padding: 13px; overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); }
+.guide-section pre { max-width: 100%; margin-block: 12px; padding: 13px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); }
 .subheading { margin-top: 19px; }
 .guide-section .scope-note { margin-top: 14px; }
 
