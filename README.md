@@ -1,5 +1,7 @@
 # AFTERSHOCK
 
+**SEED Hackathon 2026 · The Age of Autonomy · The Kill Switch**
+
 AFTERSHOCK is a prototype kill switch and selective recovery gateway for AI agents. If one agent makes a bad change in a shared system, stopping it prevents new damage. AFTERSHOCK also records who made the change and lets an operator reverse specific actions while preserving healthy work.
 
 **[Open the website](https://aftershock-kill-switch.onrender.com/)** · [Try the live demo](https://aftershock-kill-switch.onrender.com/demo) · [Open the Incident Console](https://aftershock-kill-switch.onrender.com/console/)
@@ -20,6 +22,12 @@ The public demo uses synthetic data. The prototype supports versioned contact re
 1. Open the **live demo** and choose **Start live demo**. Follow the buttons through quarantine, rollback, and release.
 2. Open the **Incident Console** for seven admissions scenarios. For the default **Score cascade** scenario, choose **Run bad-score cascade** and follow the controls. The completed run offers an incident receipt.
 3. See the [FAQ](https://aftershock-kill-switch.onrender.com/#faq) for setup and access questions. The free host can take about a minute to wake after inactivity. Public demo state is temporary.
+
+## Connect an MCP client
+
+1. Add the [public MCP endpoint](https://aftershock-kill-switch.onrender.com/mcp) to an MCP-compatible client and select **Streamable HTTP**. The endpoint requires no API key or token.
+2. If the client accepts an `mcpServers` JSON configuration, copy the `aftershock` entry from the [sample-format configuration](submission/AFTERSHOCK_MCP_Config.json).
+3. Use the [assistant walkthrough](SUBMISSION.md#ai-assistant-prompt-for-the-public-preflight) to create a fresh synthetic workspace and verify attribution, quarantine, selective rollback, and release.
 
 ## Run locally
 
@@ -81,7 +89,7 @@ With the local MCP server running, run the end-to-end check in a second terminal
 python examples/seed_mcp_check.py http://127.0.0.1:8768/mcp
 ```
 
-GitHub Actions runs both checks. The [published evidence](evidence/) includes the public MCP test, the AI assistant walkthrough, and the synthetic finale rehearsal. The [finale runbook](FINALE.md) explains how to reproduce the presenter demo and offline replay.
+GitHub Actions runs both checks. The [public MCP verification](evidence/seed-mcp-public-evidence.json) exercised all 11 advertised tools in 17 calls. It verified that the pool returned to 880 units, the backup agent kept its original reservation, and the released agent could make a new write. The [published evidence](evidence/) also includes an AI assistant walkthrough and a synthetic finale rehearsal. The [finale runbook](FINALE.md) explains how to reproduce the presenter demo and offline replay.
 
 ## Tech stack and repository layout
 
@@ -93,6 +101,14 @@ GitHub Actions runs both checks. The [published evidence](evidence/) includes th
 | MCP and hosted pages | `aftershock/mcp_server.py` exposes the MCP interface and serves the homepage and walkthrough. `aftershock/public_console.py` isolates hosted console sessions. |
 | Storage and inputs | SQLite for state, audit history, and receipts. `aftershock/fixtures/` contains the synthetic transcript inputs. Local runtime data goes in `.aftershock/`. |
 | Verification and deployment | `tests/` contains pytest checks. `examples/` contains clients and judge fixtures. `.github/workflows/verify.yml` runs CI, and `render.yaml` describes hosting. |
-| Documents and evidence | `docs/` contains the engineering guide and historical audits. `evidence/` contains published checks, and `submission/` contains the current specification, slides, and videos. |
+| Documents and evidence | `docs/` contains the engineering guide and historical audits. `evidence/` contains published checks. `submission/` contains the configuration, specification, and demo materials. |
 
 [Engineering guide](docs/engineering.md) · [Historical audit](docs/audit.md) · [Audit recheck](docs/audit_recheck.md) · [Submission checklist](SUBMISSION.md)
+
+## Team
+
+| Team member | Proposed presentation role |
+| --- | --- |
+| Mukesh Gangalapuram | Gateway and selective rollback |
+| Sumwith Krishna Marla | Admissions workflow and conflict handling |
+| Anjum Kalpi | Public MCP demo and verification |

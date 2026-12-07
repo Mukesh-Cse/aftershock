@@ -4,6 +4,8 @@ AFTERSHOCK implements Sub-theme 03, The Kill Switch. The submission surface is t
 
 The [browser walkthrough](https://aftershock-kill-switch.onrender.com/demo) uses the live MCP tools. Mentors can step through the funding incident, inspect attribution and rollback evidence, and verify that the healthy reservation survives.
 
+The [MCP configuration](submission/AFTERSHOCK_MCP_Config.json) follows the organizer's `mcpServers` sample. For a client that accepts this format, copy the `aftershock` entry into its `mcpServers` object. The public endpoint requires no authorization header.
+
 The [original Incident Console](https://aftershock-kill-switch.onrender.com/console/) runs the full admissions simulator with one isolated synthetic session per browser. The hosted simulator uses deterministic text fixtures. Sessions are temporary and can reset when the free instance sleeps or restarts.
 
 ## Requirement and evidence matrix
@@ -15,7 +17,7 @@ The [original Incident Console](https://aftershock-kill-switch.onrender.com/cons
 | Explain every action and actor | `list_agents`, `get_action_log`, `get_alerts`, and `get_system_health` expose agents, read and write history, policy signals and system state. | Verified in local and public runs. |
 | Quarantine one agent, preserve healthy work, undo selected changes, release agent | `quarantine_agent`, `run_agent_action`, `preview_rollback`, `rollback_agent`, and `release_agent` use the real effect ledger. Reactivation advances the epoch and retains the receipt and release review record. | The retained reservation kept its original action ID and version. The released agent completed a new write. |
 | Full task with an AI assistant | A prompt is provided below. The signed-in Codex CLI performed the scenario through the public endpoint. | [Assistant acceptance evidence](evidence/seed-public-assistant-evidence.json) verifies 15 calls, a preserved healthy reservation, and successful reinstatement. |
-| Form materials | [Pitch deck](submission/AFTERSHOCK_Pitch_Deck.pptx), [submission SRS](submission/AFTERSHOCK_Submission_SRS.docx) and [three-minute demo video](submission/AFTERSHOCK_3_Minute_Demo.mp4). | Form URL and submission deadline are supplied by SEED separately. |
+| Form materials | [Repository pitch deck](submission/AFTERSHOCK_Pitch_Deck.pptx), [submission SRS](submission/AFTERSHOCK_Submission_SRS.docx), [three-minute demo video](submission/AFTERSHOCK_3_Minute_Demo.mp4), and [MCP configuration](submission/AFTERSHOCK_MCP_Config.json). | Use the team's completed official-template deck for the form. SEED supplies the form URL and deadline separately. |
 | Every GitHub repository shared | [Public AFTERSHOCK repository](https://github.com/Mukesh-Cse/aftershock). List it in the organizer handoff along with any additional team-built agent or deployment repositories. For other repositories that are private, grant organizer collaborator access and share their links with `tech@seedglobaleducation.com`. | This repository starts with the submission workspace import. Earlier Git history was unavailable in the supplied workspace. Organizer receipt is pending. |
 | Mentor call booked and attended | Use the separately supplied booking link and bring the working build. | The team must complete and confirm both booking and attendance. |
 | Actual sealed evaluation | [Judge handoff](JUDGE.md) describes independent final-state grading and healthy-effect reconciliation. | The organizers’ private prompts and faults are unavailable before the event. |
@@ -46,6 +48,8 @@ Expose `/mcp` over the provider’s public HTTPS domain and use `/healthz` as th
 The judge may run a different supported sequence without an application screen. Use current versions and unique keys for new actions. Domain decisions such as a blocked simulated agent write are returned as structured results. Unknown IDs and stale approval digests return actionable errors.
 
 ## Team roles and submission owners
+
+The [team roster and proposed presentation roles](README.md#team) match the official-template deck. Confirm who owns each handoff task before submitting.
 
 | Role | Ownership |
 | --- | --- |

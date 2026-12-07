@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "aftershock": {
+      "type": "http",
+      "url": "https://aftershock-kill-switch.onrender.com/mcp",
+      "headers": {}
+    }
+  }
+}
